@@ -1,3 +1,4 @@
+@php($content = \App\Models\SiteContent::current())
 <!DOCTYPE html>
 <html lang="nl" class="h-full">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title') — {{ config('app.name', 'Minetopia Panel') }}</title>
+    @include('site.partials.theme')
     @unless (\App\Models\BrandingSetting::current()->logo_path)
         <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @endunless

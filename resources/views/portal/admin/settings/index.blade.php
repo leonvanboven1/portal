@@ -21,7 +21,7 @@
                     </span>
                     <div>
                         <h2 class="text-base font-semibold text-gray-900 dark:text-white">Openbare website</h2>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Beheer de homepage, afbeeldingen en spelregels van Vunex.</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Beheer teksten, kleuren, knoppen, social links, afbeeldingen en spelregels van Vunex.</p>
                     </div>
                 </div>
             </div>
@@ -48,10 +48,68 @@
                         @error($field)<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                     </div>
                 @endforeach
+                <div class="grid gap-4 border-t border-gray-200 pt-5 dark:border-gray-700 sm:grid-cols-2">
+                    <div>
+                        <label for="site_primary_color" class="block text-sm font-medium text-gray-900 dark:text-white">Hoofdkleur</label>
+                        <input id="site_primary_color" name="site_primary_color" type="color" required value="{{ old('site_primary_color', $siteContent->site_primary_color) }}" class="mt-1.5 h-11 w-full rounded-md border border-gray-300 bg-white p-1 dark:border-gray-600 dark:bg-gray-700">
+                        @error('site_primary_color')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="site_accent_color" class="block text-sm font-medium text-gray-900 dark:text-white">Accentkleur</label>
+                        <input id="site_accent_color" name="site_accent_color" type="color" required value="{{ old('site_accent_color', $siteContent->site_accent_color) }}" class="mt-1.5 h-11 w-full rounded-md border border-gray-300 bg-white p-1 dark:border-gray-600 dark:bg-gray-700">
+                        @error('site_accent_color')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+                <div class="grid gap-4 border-t border-gray-200 pt-5 dark:border-gray-700 sm:grid-cols-2">
+                    @foreach([
+                        'primary_cta_label' => ['Primaire knoptekst', 'Bijvoorbeeld: Word onderdeel van de stad'],
+                        'primary_cta_url' => ['Link van de primaire knop', 'HTTPS-link of intern pad, bijvoorbeeld /register'],
+                        'secondary_cta_label' => ['Tweede knoptekst', 'Bijvoorbeeld: Bekijk onze Discord'],
+                        'secondary_cta_url' => ['Link van de tweede knop', 'HTTPS-link of intern pad'],
+                        'discord_url' => ['Discord-link', 'Bijvoorbeeld https://discord.vunex.nl'],
+                        'instagram_url' => ['Instagram-link', 'Optioneel, gebruik een HTTPS-link'],
+                        'youtube_url' => ['YouTube-link', 'Optioneel, gebruik een HTTPS-link'],
+                    ] as $field => [$label, $hint])
+                        <div>
+                            <label for="{{ $field }}" class="block text-sm font-medium text-gray-900 dark:text-white">{{ $label }}</label>
+                            <input id="{{ $field }}" name="{{ $field }}" type="text" value="{{ old($field, $siteContent->{$field}) }}" placeholder="{{ $hint }}" class="mt-1.5 block w-full rounded-md border-0 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 dark:bg-gray-700 dark:text-white dark:ring-gray-600">
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $hint }}</p>
+                            @error($field)<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
+                        </div>
+                    @endforeach
+                </div>
                 <div class="flex justify-end border-t border-gray-200 pt-4 dark:border-gray-700">
                     <button type="submit" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">
                         <x-heroicon-s-check class="h-4 w-4"/>
                         Website opslaan
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-gray-800">
+            <div class="border-b border-gray-200 px-4 py-5 dark:border-gray-700 sm:px-6">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Melding bij nieuwe livechat</h2>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Discord ontvangt een embed met de bezoekersnaam, Minecraft-naam en het eerste bericht.</p>
+            </div>
+            <form action="{{ route('portal.admin.settings.update-site-chat') }}" method="POST" class="space-y-4 p-4 sm:p-6">
+                @csrf
+                @method('PUT')
+                <div>
+                    <label for="webhook_url" class="block text-sm font-medium text-gray-900 dark:text-white">Discord-webhook URL</label>
+                    <input id="webhook_url" name="webhook_url" type="password" autocomplete="new-password" placeholder="{{ $siteChatSettings->webhook_url ? 'Er is een webhook ingesteld. Laat leeg om deze te behouden.' : 'https://discord.com/api/webhooks/…' }}" class="mt-1.5 block w-full rounded-md border-0 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 dark:bg-gray-700 dark:text-white dark:ring-gray-600">
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">De URL wordt versleuteld opgeslagen en nooit opnieuw in het formulier getoond.</p>
+                    @error('webhook_url')<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
+                </div>
+                @if($siteChatSettings->webhook_url)
+                    <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                        <input type="checkbox" name="remove_webhook_url" value="1" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-600">
+                        Verwijder de ingestelde webhook
+                    </label>
+                @endif
+                <div class="flex justify-end border-t border-gray-200 pt-4 dark:border-gray-700">
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+                        <x-heroicon-s-check class="h-4 w-4"/> Livechat-instellingen opslaan
                     </button>
                 </div>
             </form>

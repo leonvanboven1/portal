@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SiteChatConversation;
 use App\Models\SiteChatMessage;
 use App\Models\SiteChatStaffPresence;
+use App\Services\SiteChatDiscordNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,7 +25,7 @@ class SiteChatController extends Controller
         ])->header('Cache-Control', 'private, no-store');
     }
 
-    public function start(Request $request)
+    public function start(Request $request, SiteChatDiscordNotifier $discordNotifier)
     {
         $validated = $request->validate([
             'visitor_name' => ['required', 'string', 'max:80'],
@@ -59,6 +60,7 @@ class SiteChatController extends Controller
         });
 
         $request->session()->put(self::SESSION_KEY, $conversation->id);
+        $discordNotifier->sendNewConversation($conversation);
 
         return response()->json([
             'conversation' => $this->presentConversation($conversation->load('assignedStaff')),

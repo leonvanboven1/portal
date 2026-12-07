@@ -8,6 +8,25 @@
         $completedCount = $roadmap->where('state', 'completed')->count();
         $activeCount = $roadmap->count();
         $percent = $activeCount ? (int) round($completedCount / $activeCount * 100) : 0;
+        $pendingCourses = $roadmap->keyBy(fn ($item) => $item['course']->id)->all();
+        $courseLevels = [];
+        for ($pass = 0; $pass < $roadmap->count() && $pendingCourses; $pass++) {
+            foreach ($pendingCourses as $courseId => $item) {
+                $prerequisiteIds = $item['course']->prerequisites->pluck('id');
+                if (! $prerequisiteIds->every(fn ($id) => array_key_exists($id, $courseLevels))) {
+                    continue;
+                }
+
+                $courseLevels[$courseId] = $prerequisiteIds->isEmpty()
+                    ? 0
+                    : max($prerequisiteIds->map(fn ($id) => $courseLevels[$id])->all()) + 1;
+                unset($pendingCourses[$courseId]);
+            }
+        }
+        foreach (array_keys($pendingCourses) as $courseId) {
+            $courseLevels[$courseId] = 0;
+        }
+        $mindmapLevels = $roadmap->groupBy(fn ($item) => $courseLevels[$item['course']->id] ?? 0)->sortKeys();
     @endphp
     <div class="space-y-6">
         <section class="omt-learning-hero">
@@ -54,38 +73,47 @@
                 <p>Er zijn nog geen opleidingen gepubliceerd. Kom later terug om je route te bekijken.</p>
             </section>
         @else
-            <section class="omt-learning-map" aria-label="Opleidingsroute">
+            <section class="omt-learning-map" aria-label="Opleidingsmindmap">
                 <div class="omt-learning-map-heading">
                     <div><p class="omt-eyebrow">OPLEIDINGSROUTE</p><h2>Jouw leerpad</h2></div>
-                    <span>{{ $roadmap->count() }} stappen</span>
+                    <span>{{ $roadmap->count() }} opleidingen · scroll om de route te verkennen</span>
                 </div>
 
-                <div class="omt-learning-steps">
-                    @foreach ($roadmap as $item)
-                        @php
-                            $course = $item['course'];
-                            $enrollment = $item['enrollment'];
-                            $durationSeconds = $enrollment ? max(1, $enrollment->started_at->diffInSeconds($enrollment->completes_at)) : 1;
-                            $elapsedSeconds = $enrollment ? max(0, $enrollment->started_at->diffInSeconds(now())) : 0;
-                            $progressPercent = $item['state'] === 'completed' ? 100 : min(99, (int) floor($elapsedSeconds / $durationSeconds * 100));
-                        @endphp
-                        <article class="omt-learning-step state-{{ $item['state'] }}">
-                            <div class="omt-learning-step-marker">
-                                @if ($item['state'] === 'completed')
-                                    <x-heroicon-s-check class="h-5 w-5" />
-                                @elseif ($item['state'] === 'locked')
-                                    <x-heroicon-s-lock-closed class="h-5 w-5" />
-                                @else
-                                    <span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                @endif
-                            </div>
-                            <div class="omt-learning-step-card">
-                                <div class="omt-learning-step-topline">
-                                    <span>STAP {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="omt-learning-state">{{ match ($item['state']) { 'completed' => 'Afgerond', 'in_progress' => 'Bezig', 'locked' => 'Vergrendeld', default => 'Beschikbaar' } }}</span>
+                <div class="omt-learning-map-scroll">
+                    <div class="omt-learning-map-board" x-data="educationMindmap">
+                        <svg class="omt-learning-map-wires" aria-hidden="true">
+                            <template x-for="(wire, index) in wires" :key="index"><path :d="wire"></path></template>
+                        </svg>
+                        @foreach ($mindmapLevels as $level => $items)
+                            <div class="omt-learning-level">
+                                <div class="omt-learning-level-heading">
+                                    <span>{{ $level === 0 ? 'START' : 'STAP '.str_pad((string) ($level + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <strong>{{ $items->count() }} opleiding{{ $items->count() === 1 ? '' : 'en' }}</strong>
                                 </div>
-                                <div class="omt-learning-step-content">
-                                    <div class="min-w-0 flex-1">
+                                @foreach ($items as $item)
+                                    @php
+                                        $course = $item['course'];
+                                        $enrollment = $item['enrollment'];
+                                        $durationSeconds = $enrollment ? max(1, $enrollment->started_at->diffInSeconds($enrollment->completes_at)) : 1;
+                                        $elapsedSeconds = $enrollment ? max(0, $enrollment->started_at->diffInSeconds(now())) : 0;
+                                        $progressPercent = $item['state'] === 'completed' ? 100 : min(99, (int) floor($elapsedSeconds / $durationSeconds * 100));
+                                    @endphp
+                                    <article id="education-course-{{ $course->id }}"
+                                             class="omt-learning-node state-{{ $item['state'] }}"
+                                             data-course-id="{{ $course->id }}"
+                                             data-prerequisites="{{ $course->prerequisites->pluck('id')->toJson() }}">
+                                        <div class="omt-learning-node-heading">
+                                            <span class="omt-learning-node-icon">
+                                                @if ($item['state'] === 'completed')
+                                                    <x-heroicon-s-check class="h-4 w-4" />
+                                                @elseif ($item['state'] === 'locked')
+                                                    <x-heroicon-s-lock-closed class="h-4 w-4" />
+                                                @else
+                                                    <x-heroicon-o-academic-cap class="h-4 w-4" />
+                                                @endif
+                                            </span>
+                                            <span class="omt-learning-state">{{ match ($item['state']) { 'completed' => 'Afgerond', 'in_progress' => 'Bezig', 'locked' => 'Vergrendeld', default => 'Beschikbaar' } }}</span>
+                                        </div>
                                         <h3>{{ $course->title }}</h3>
                                         @if ($course->description)<p class="omt-learning-description">{{ $course->description }}</p>@endif
                                         <div class="omt-learning-meta">
@@ -93,8 +121,8 @@
                                             <span><x-heroicon-o-banknotes class="h-4 w-4" />{{ $course->price > 0 ? '€ '.number_format($course->price, 2, ',', '.') : 'Gratis' }}</span>
                                             @if ($course->qualifies_for_company)<span class="omt-learning-qualification">Bedrijf aanvragen</span>@endif
                                         </div>
-                                        @if ($item['missing']->isNotEmpty())
-                                            <p class="omt-learning-locked-note">Eerst afronden: {{ $item['missing']->pluck('title')->join(', ') }}</p>
+                                        @if ($course->prerequisites->isNotEmpty())
+                                            <p class="omt-learning-prerequisites">Vereist: {{ $course->prerequisites->pluck('title')->join(', ') }}</p>
                                         @endif
                                         @if ($item['state'] === 'in_progress')
                                             <div class="omt-learning-timer">
@@ -119,11 +147,11 @@
                                             </form>
                                             @error('payer_bank_account_uuid')<p class="omt-form-error">{{ $message }}</p>@enderror
                                         @endif
-                                    </div>
-                                </div>
+                                    </article>
+                                @endforeach
                             </div>
-                        </article>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
             </section>
         @endif

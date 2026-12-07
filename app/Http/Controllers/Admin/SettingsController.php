@@ -8,6 +8,7 @@ use App\Models\PermitSetting;
 use App\Models\CompanySetting;
 use App\Models\PlotListingSetting;
 use App\Models\SiteContent;
+use App\Models\SiteChatSetting;
 use App\Models\SiteRule;
 use App\Models\SiteRuleCategory;
 use App\Support\Features;
@@ -28,6 +29,7 @@ class SettingsController extends Controller
                 'max_image_size_mb' => PlotListingSetting::DEFAULT_MAX_IMAGE_SIZE_MB,
             ]),
             'siteContent' => SiteContent::current(),
+            'siteChatSettings' => SiteChatSetting::current(),
             'siteRuleCategories' => SiteRuleCategory::with('rules')->orderBy('sort_order')->orderBy('id')->get(),
         ]);
     }
@@ -39,11 +41,92 @@ class SettingsController extends Controller
             'hero_text' => ['required', 'string', 'max:2000'],
             'about_title' => ['required', 'string', 'max:120'],
             'about_text' => ['required', 'string', 'max:5000'],
+            'site_primary_color' => ['bail', 'sometimes', 'required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'site_accent_color' => ['bail', 'sometimes', 'required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'primary_cta_label' => ['bail', 'nullable', 'string', 'max:80', 'required_with:primary_cta_url'],
+            'primary_cta_url' => ['bail', 'nullable', 'string', 'max:2048', 'required_with:primary_cta_label', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && ! $this->isSafeSiteLink($value)) {
+                    $fail('Gebruik een HTTPS-link of een intern pad dat met één slash begint.');
+                }
+            }],
+            'secondary_cta_label' => ['bail', 'nullable', 'string', 'max:80', 'required_with:secondary_cta_url'],
+            'secondary_cta_url' => ['bail', 'nullable', 'string', 'max:2048', 'required_with:secondary_cta_label', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && ! $this->isSafeSiteLink($value)) {
+                    $fail('Gebruik een HTTPS-link of een intern pad dat met één slash begint.');
+                }
+            }],
+            'discord_url' => ['bail', 'nullable', 'url', 'max:255', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && strtolower((string) parse_url($value, PHP_URL_SCHEME)) !== 'https') {
+                    $fail('Sociale links moeten HTTPS gebruiken.');
+                }
+            }],
+            'instagram_url' => ['bail', 'nullable', 'url', 'max:255', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && strtolower((string) parse_url($value, PHP_URL_SCHEME)) !== 'https') {
+                    $fail('Sociale links moeten HTTPS gebruiken.');
+                }
+            }],
+            'youtube_url' => ['bail', 'nullable', 'url', 'max:255', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && strtolower((string) parse_url($value, PHP_URL_SCHEME)) !== 'https') {
+                    $fail('Sociale links moeten HTTPS gebruiken.');
+                }
+            }],
         ]);
 
         SiteContent::current()->update($validated);
 
         return back()->with('success', 'De inhoud van de website is bijgewerkt.');
+    }
+
+    private function isSafeSiteLink(string $url): bool
+    {
+        if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
+            return ! str_contains($url, '\\') && ! preg_match('/[\x00-\x20]/', $url);
+        }
+
+        return strtolower((string) parse_url($url, PHP_URL_SCHEME)) === 'https'
+            && filled(parse_url($url, PHP_URL_HOST));
+    }
+
+    public function updateSiteChatSettings(Request $request)
+    {
+        $validated = $request->validate([
+            'webhook_url' => [
+                'bail',
+                'nullable',
+                'string',
+                'max:255',
+                'url',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (! filled($value)) {
+                        return;
+                    }
+
+                    $parts = parse_url($value);
+                    $host = strtolower($parts['host'] ?? '');
+                    $path = $parts['path'] ?? '';
+
+                    if (strtolower($parts['scheme'] ?? '') !== 'https'
+                        || ! in_array($host, ['discord.com', 'discordapp.com'], true)
+                        || isset($parts['user'])
+                        || isset($parts['pass'])
+                        || (isset($parts['port']) && $parts['port'] !== 443)
+                        || ! str_starts_with($path, '/api/webhooks/')) {
+                        $fail('Gebruik een HTTPS Discord-webhook URL van discord.com of discordapp.com.');
+                    }
+                },
+            ],
+            'remove_webhook_url' => ['nullable', 'boolean'],
+        ]);
+
+        $settings = SiteChatSetting::current();
+        if ($request->boolean('remove_webhook_url')) {
+            $settings->webhook_url = null;
+        } elseif (filled($validated['webhook_url'] ?? null)) {
+            $settings->webhook_url = $validated['webhook_url'];
+        }
+        $settings->save();
+
+        return back()->with('success', 'De livechat-instellingen zijn bijgewerkt.');
     }
 
     public function updateSiteImages(Request $request)

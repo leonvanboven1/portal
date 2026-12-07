@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\BrandingSetting;
+use App\Models\SiteContent;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -13,6 +14,7 @@ class AccountSettingsController extends Controller
     {
         return view('site.account', [
             'branding' => BrandingSetting::current(),
+            'content' => SiteContent::current(),
         ]);
     }
 

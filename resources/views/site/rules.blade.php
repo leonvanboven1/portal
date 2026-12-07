@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#f5f4ef">
     <meta name="description" content="Bekijk de spelregels van Vunex en speel mee aan een fijne roleplaystad.">
     <title>Spelregels — Vunex</title>
+    @include('site.partials.theme')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site-page site-rules-page">

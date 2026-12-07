@@ -13,20 +13,36 @@
 
 @section('content')
     <div class="space-y-6">
+        <section class="omt-market-hero">
+            <div class="omt-market-copy">
+                <span class="omt-market-icon"><x-heroicon-o-home-modern class="h-6 w-6"/></span>
+                <div>
+                    <p class="omt-eyebrow">WONEN IN VUNEX</p>
+                    <h2>Vind jouw plek in de stad.</h2>
+                    <p>Ontdek plots die te koop of te huur staan en kies een plek die bij jouw verhaal past.</p>
+                </div>
+            </div>
+            <div class="omt-market-counts" aria-label="Aanbod">
+                <div><strong>{{ $listingCount + $rentalOfferCount }}</strong><span>Beschikbaar</span></div>
+                <div><strong>{{ $listingCount }}</strong><span>Te koop</span></div>
+                <div><strong>{{ $rentalOfferCount }}</strong><span>Te huur</span></div>
+            </div>
+        </section>
+
         <div class="relative flex flex-wrap items-center justify-center gap-3 border-b border-gray-200 dark:border-gray-700">
-            <nav class="-mb-px flex w-full justify-center gap-6" aria-label="Kopen of huren">
+            <nav class="omt-market-tabs -mb-px flex w-full justify-center gap-6" aria-label="Kopen of huren">
                 @foreach($tabs as $key => $item)
                     <a href="{{ route('portal.plots.listings.index', array_filter(['soort' => $key === 'alles' ? 'alles' : ($key === 'huur' ? 'huur' : 'koop'), 'search' => $search])) }}"
                        @if($tab === $key) aria-current="page" @endif
                        @class([
                            'inline-flex items-center gap-2 border-b-2 px-1 pb-3 text-sm font-medium transition-colors',
-                           'border-indigo-500 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400' => $tab === $key,
+                           'border-emerald-700 text-emerald-800 dark:border-emerald-400 dark:text-emerald-300' => $tab === $key,
                            'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300' => $tab !== $key,
                        ])>
                         {{ $item['label'] }}
                         <span @class([
                             'rounded-full px-2 py-0.5 text-xs font-medium',
-                            'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400' => $tab === $key,
+                            'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300' => $tab === $key,
                             'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400' => $tab !== $key,
                         ])>{{ $item['count'] }}</span>
                     </a>
@@ -47,7 +63,7 @@
                        placeholder="Zoek een plot op naam..."
                        class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-indigo-600 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:focus:ring-indigo-500">
             </div>
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 dark:bg-emerald-700 dark:focus:ring-offset-gray-800">
                 Zoeken
             </button>
             @if($search !== '')

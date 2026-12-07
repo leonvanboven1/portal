@@ -46,6 +46,116 @@ Alpine.data('copyServerAddress', () => ({
     },
 }))
 
+Alpine.data('companyRegistry', () => ({
+    search: '',
+    selectedType: '',
+    selectedStatus: '',
+    companies: { data: [], current_page: 1, last_page: 1, total: 0 },
+    loading: true,
+    error: '',
+    page: 1,
+    requestController: null,
+    searchUrl: '',
+    detailUrlTemplate: '',
+    init() {
+        this.searchUrl = this.$root.dataset.searchUrl
+        this.detailUrlTemplate = this.$root.dataset.detailUrl
+        this.fetchCompanies()
+    },
+    applyFilters() {
+        this.page = 1
+        this.fetchCompanies()
+    },
+    async fetchCompanies() {
+        this.requestController?.abort()
+        const controller = new AbortController()
+        this.requestController = controller
+        this.loading = true
+        this.error = ''
+
+        const parameters = new URLSearchParams({
+            search: this.search,
+            type: this.selectedType,
+            status: this.selectedStatus,
+            page: String(this.page),
+        })
+
+        try {
+            const response = await fetch(`${this.searchUrl}?${parameters}`, {
+                headers: { Accept: 'application/json' },
+                signal: controller.signal,
+            })
+            if (!response.ok) throw new Error('Het bedrijvenregister kon niet worden geladen.')
+            this.companies = await response.json()
+            this.page = this.companies.current_page
+        } catch (error) {
+            if (error.name !== 'AbortError') this.error = error.message || 'Het bedrijvenregister kon niet worden geladen.'
+        } finally {
+            if (this.requestController === controller) this.loading = false
+        }
+    },
+    setPage(page) {
+        if (page < 1 || page > this.companies.last_page || page === this.page) return
+        this.page = page
+        this.fetchCompanies()
+    },
+    detailUrl(id) {
+        return this.detailUrlTemplate.replace('__ID__', encodeURIComponent(id))
+    },
+}))
+
+Alpine.data('educationMindmap', () => ({
+    wires: [],
+    resizeObserver: null,
+    handleResize: null,
+    init() {
+        this.handleResize = () => this.drawWires()
+        window.addEventListener('resize', this.handleResize)
+        this.$nextTick(() => {
+            const board = this.$root
+            if (window.ResizeObserver) {
+                this.resizeObserver = new window.ResizeObserver(this.handleResize)
+                this.resizeObserver.observe(board)
+                board.querySelectorAll('[data-course-id]').forEach((node) => this.resizeObserver.observe(node))
+            }
+            this.drawWires()
+        })
+    },
+    destroy() {
+        this.resizeObserver?.disconnect()
+        window.removeEventListener('resize', this.handleResize)
+    },
+    drawWires() {
+        const board = this.$root
+        const wireLayer = board.querySelector('.omt-learning-map-wires')
+        const width = board.scrollWidth
+        const height = board.scrollHeight
+        wireLayer.style.width = `${width}px`
+        wireLayer.style.height = `${height}px`
+        wireLayer.setAttribute('viewBox', `0 0 ${width} ${height}`)
+        const wireBounds = wireLayer.getBoundingClientRect()
+
+        const nodes = [...board.querySelectorAll('[data-course-id]')]
+        const nodesById = new Map(nodes.map((node) => [node.dataset.courseId, node]))
+        this.wires = nodes.flatMap((node) => {
+            const prerequisites = JSON.parse(node.dataset.prerequisites || '[]')
+            const target = node.getBoundingClientRect()
+            return prerequisites.flatMap((prerequisiteId) => {
+                const sourceNode = nodesById.get(String(prerequisiteId))
+                if (!sourceNode) return []
+
+                const source = sourceNode.getBoundingClientRect()
+                const startX = source.right - wireBounds.left
+                const startY = source.top + source.height / 2 - wireBounds.top
+                const endX = target.left - wireBounds.left
+                const endY = target.top + target.height / 2 - wireBounds.top
+                const curve = Math.max(28, (endX - startX) / 2)
+                return [`M ${startX} ${startY} C ${startX + curve} ${startY}, ${endX - curve} ${endY}, ${endX} ${endY}`]
+            })
+        })
+    },
+}))
+
 Alpine.data('siteChat', (config) => ({
     ...config,
     open: false,

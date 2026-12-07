@@ -4,9 +4,12 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Models\SiteChatConversation;
 use App\Models\SiteChatMessage;
+use App\Models\SiteChatSetting;
 use App\Models\SiteChatStaffPresence;
 use App\Models\User;
+use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 function liveChatStaff(bool $withPermission = true): User
@@ -80,6 +83,25 @@ it('shows staff as available after their authenticated panel heartbeat', functio
     $this->get('http://portaal.test/portal/admin/live-chat')
         ->assertOk()
         ->assertSee('Open gesprekken');
+});
+
+it('sends a Discord embed when a new livechat starts', function () {
+    $webhookUrl = 'https://discord.com/api/webhooks/123456789/secret-token';
+    Http::fake();
+    SiteChatSetting::create(['webhook_url' => $webhookUrl]);
+
+    $this->postJson('http://portaal.test/live-chat', [
+        'visitor_name' => 'Bezoeker',
+        'body' => 'Ik heb een vraag over mijn account.',
+    ])->assertCreated();
+
+    Http::assertSent(fn (ClientRequest $request) => $request->url() === $webhookUrl
+        && $request['embeds'][0]['title'] === 'Nieuwe livechat'
+        && $request['embeds'][0]['fields'][1]['value'] === 'Bezoeker'
+        && $request['embeds'][0]['fields'][2]['value'] === 'Ik heb een vraag over mijn account.'
+        && $request['allowed_mentions']['parse'] === []);
+
+    expect(SiteChatSetting::query()->value('webhook_url'))->not->toBe($webhookUrl);
 });
 
 it('keeps chat administration behind its dedicated permission', function () {

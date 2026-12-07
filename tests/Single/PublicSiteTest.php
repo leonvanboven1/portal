@@ -4,6 +4,7 @@ use App\Models\BrandingSetting;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\SiteContent;
+use App\Models\SiteChatSetting;
 use App\Models\SiteRule;
 use App\Models\SiteRuleCategory;
 use App\Models\User;
@@ -167,6 +168,55 @@ it('lets only settings managers update public website content', function () {
         'about_title' => 'Over onze stad',
         'about_text' => 'Bouw mee aan de stad.',
     ])->assertSessionHas('success', 'De inhoud van de website is bijgewerkt.');
+});
+
+it('lets settings managers customize website colors and calls to action safely', function () {
+    $admin = siteUser(['manage-settings']);
+
+    $this->actingAs($admin)
+        ->put('http://portaal.test/portal/admin/settings/site-content', [
+            'hero_title' => 'Welkom in Westerdam',
+            'hero_text' => 'Een verhaal voor iedereen.',
+            'about_title' => 'Over onze stad',
+            'about_text' => 'Bouw mee aan de stad.',
+            'site_primary_color' => '#244737',
+            'site_accent_color' => '#e1aa82',
+            'primary_cta_label' => 'Bekijk Discord',
+            'primary_cta_url' => 'https://discord.vunex.nl',
+            'secondary_cta_label' => 'Lees de regels',
+            'secondary_cta_url' => '/regels',
+            'discord_url' => 'https://discord.vunex.nl',
+            'instagram_url' => 'https://instagram.com/vunex',
+            'youtube_url' => null,
+        ])->assertSessionHas('success', 'De inhoud van de website is bijgewerkt.');
+
+    expect(SiteContent::current()->site_primary_color)->toBe('#244737')
+        ->and(SiteContent::current()->primary_cta_url)->toBe('https://discord.vunex.nl');
+
+    $this->put('http://portaal.test/portal/admin/settings/site-content', [
+        'hero_title' => 'Welkom in Westerdam',
+        'hero_text' => 'Een verhaal voor iedereen.',
+        'about_title' => 'Over onze stad',
+        'about_text' => 'Bouw mee aan de stad.',
+        'primary_cta_label' => 'Onveilige link',
+        'primary_cta_url' => 'javascript:alert(1)',
+    ])->assertSessionHasErrors('primary_cta_url');
+});
+
+it('stores Discord livechat webhooks encrypted and only accepts Discord webhook URLs', function () {
+    $admin = siteUser(['manage-settings']);
+    $webhookUrl = 'https://discord.com/api/webhooks/123456789/secret-token';
+
+    $this->actingAs($admin)
+        ->put('http://portaal.test/portal/admin/settings/site-chat', ['webhook_url' => $webhookUrl])
+        ->assertSessionHas('success', 'De livechat-instellingen zijn bijgewerkt.');
+
+    expect(SiteChatSetting::current()->webhook_url)->toBe($webhookUrl)
+        ->and(SiteChatSetting::query()->value('webhook_url'))->not->toBe($webhookUrl);
+
+    $this->put('http://portaal.test/portal/admin/settings/site-chat', [
+        'webhook_url' => 'https://example.com/api/webhooks/123/secret',
+    ])->assertSessionHasErrors('webhook_url');
 });
 
 it('escapes public website rules when rendering them', function () {

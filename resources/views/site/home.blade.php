@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#f5f4ef">
     <meta name="description" content="{{ $content->hero_text }}">
     <title>Vunex — {{ $content->hero_title }}</title>
+    @include('site.partials.theme')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site-page">
@@ -30,12 +31,18 @@
                 <h1>{{ $content->hero_title }}</h1>
                 <p>{{ $content->hero_text }}</p>
                 <div class="site-hero-actions">
-                    @auth
-                        <a class="site-button" href="{{ route('dashboard') }}">Naar het panel <x-heroicon-o-arrow-right class="h-4 w-4"/></a>
-                    @else
-                        <a class="site-button" href="{{ route('register') }}">Word onderdeel van de stad <x-heroicon-o-arrow-right class="h-4 w-4"/></a>
-                        <a class="site-button-secondary" href="{{ route('login') }}">Ik heb al een account</a>
-                    @endauth
+                    @php
+                        $primaryCtaLabel = $content->primary_cta_label ?: (auth()->check() ? 'Naar het panel' : 'Word onderdeel van de stad');
+                        $primaryCtaUrl = $content->primary_cta_url ?: (auth()->check() ? route('dashboard') : route('register'));
+                        $secondaryCtaLabel = $content->secondary_cta_label ?: (auth()->check() ? null : 'Ik heb al een account');
+                        $secondaryCtaUrl = $content->secondary_cta_url ?: (auth()->check() ? null : route('login'));
+                    @endphp
+                    <a class="site-button" href="{{ $primaryCtaUrl }}" @if(\Illuminate\Support\Str::startsWith($primaryCtaUrl, 'https://')) target="_blank" rel="noopener noreferrer" @endif>
+                        {{ $primaryCtaLabel }} <x-heroicon-o-arrow-right class="h-4 w-4"/>
+                    </a>
+                    @if($secondaryCtaLabel && $secondaryCtaUrl)
+                        <a class="site-button-secondary" href="{{ $secondaryCtaUrl }}" @if(\Illuminate\Support\Str::startsWith($secondaryCtaUrl, 'https://')) target="_blank" rel="noopener noreferrer" @endif>{{ $secondaryCtaLabel }}</a>
+                    @endif
                 </div>
                 <div class="site-hero-note"><span class="site-status-dot"></span> Jouw personage. Jouw keuzes. Jouw verhaal.</div>
                 <div class="site-server-address" x-data="copyServerAddress">
