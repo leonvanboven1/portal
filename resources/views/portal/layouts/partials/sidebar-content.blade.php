@@ -7,7 +7,7 @@
 @endphp
 
 <a href="{{ route('dashboard') }}" class="omt-brand-lockup omt-hop flex h-[5.5rem] shrink-0 items-center gap-3 text-base font-bold">
-    <span class="omt-brand-mark"><x-portal.logo /></span>
+    <span class="omt-brand-mark omt-brand-mark-transition"><x-portal.logo /></span>
     <span class="min-w-0">
         <span class="omt-brand-name block truncate">{{ config('app.name') }}</span>
         <span class="omt-brand-caption block">STADSPORTAAL</span>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SiteChatConversation;
 use App\Models\SiteChatMessage;
 use App\Models\SiteChatStaffPresence;
+use App\Services\SiteChatDiscordNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -95,10 +96,25 @@ class LiveChatController extends Controller
         return response()->json(['ok' => true], 201);
     }
 
-    public function close(string $conversationId)
+    public function close(string $conversationId, SiteChatDiscordNotifier $discordNotifier)
     {
-        $conversation = SiteChatConversation::whereKey($conversationId)->firstOrFail();
-        $conversation->update(['status' => 'closed', 'assigned_staff_id' => auth()->id()]);
+        $conversation = DB::transaction(function () use ($conversationId) {
+            $conversation = SiteChatConversation::whereKey($conversationId)->lockForUpdate()->firstOrFail();
+            if ($conversation->status !== 'open') {
+                return null;
+            }
+
+            $conversation->update(['status' => 'closed', 'assigned_staff_id' => auth()->id()]);
+
+            return $conversation;
+        });
+
+        if ($conversation) {
+            $user = auth()->user();
+            $staffName = $user->minecraft_username ?: $user->name;
+            $chatUrl = route('portal.admin.live-chat.index', ['conversation' => $conversation->id]);
+            $discordNotifier->sendConversationClosed($conversation, $staffName, $chatUrl);
+        }
 
         return response()->json(['ok' => true]);
     }

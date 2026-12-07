@@ -99,9 +99,36 @@ it('sends a Discord embed when a new livechat starts', function () {
         && $request['embeds'][0]['title'] === 'Nieuwe livechat'
         && $request['embeds'][0]['fields'][1]['value'] === 'Bezoeker'
         && $request['embeds'][0]['fields'][2]['value'] === 'Ik heb een vraag over mijn account.'
+        && str_contains($request['embeds'][0]['fields'][3]['value'], '?conversation=')
         && $request['allowed_mentions']['parse'] === []);
 
     expect(SiteChatSetting::query()->value('webhook_url'))->not->toBe($webhookUrl);
+});
+
+it('sends one Discord embed when staff closes a livechat', function () {
+    $webhookUrl = 'https://discord.com/api/webhooks/123456789/secret-token';
+    Http::fake();
+    SiteChatSetting::create(['webhook_url' => $webhookUrl]);
+
+    $this->postJson('http://portaal.test/live-chat', [
+        'visitor_name' => 'Bezoeker',
+        'body' => 'Ik heb een vraag.',
+    ])->assertCreated();
+
+    $conversation = SiteChatConversation::firstOrFail();
+    $staff = liveChatStaff();
+    $closeUrl = "http://portaal.test/portal/admin/live-chat/conversations/{$conversation->id}/close";
+
+    $this->actingAs($staff)->postJson($closeUrl)->assertOk();
+    $this->postJson($closeUrl)->assertOk();
+
+    Http::assertSent(fn (ClientRequest $request) => $request->url() === $webhookUrl
+        && $request['embeds'][0]['title'] === 'Livechat gesloten'
+        && $request['embeds'][0]['fields'][0]['value'] === 'Bezoeker'
+        && $request['embeds'][0]['fields'][1]['value'] === $staff->minecraft_username
+        && str_contains($request['embeds'][0]['fields'][2]['value'], "?conversation={$conversation->id}"));
+    Http::assertSentCount(2);
+    expect($conversation->fresh()->status)->toBe('closed');
 });
 
 it('keeps chat administration behind its dedicated permission', function () {

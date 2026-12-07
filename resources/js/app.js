@@ -255,8 +255,17 @@ Alpine.data('staffChat', (config) => ({
     error: '',
     sending: false,
     timer: null,
-    init() {
-        this.refresh()
+    async init() {
+        const requestedConversationId = new URLSearchParams(window.location.search).get('conversation')
+        await this.refresh()
+        if (requestedConversationId) {
+            const conversation = this.conversations.find((item) => item.id === requestedConversationId)
+            if (conversation) {
+                await this.select(conversation)
+            } else {
+                await this.selectConversationId(requestedConversationId)
+            }
+        }
         this.timer = window.setInterval(() => this.refresh(), 3000)
     },
     destroy() {
@@ -270,11 +279,11 @@ Alpine.data('staffChat', (config) => ({
             this.conversations = data.conversations
             if (this.selected) {
                 const updated = this.conversations.find((conversation) => conversation.id === this.selected.id)
-                if (!updated) {
+                if (!updated && this.selected.status === 'open') {
                     this.selected = null
                     this.messages = []
                 } else {
-                    this.selected = updated
+                    if (updated) this.selected = updated
                     await this.loadMessages()
                 }
             }
@@ -290,6 +299,16 @@ Alpine.data('staffChat', (config) => ({
             await this.loadMessages()
         } catch (error) {
             this.error = error.message || 'De berichten konden niet worden opgehaald.'
+        }
+    },
+    async selectConversationId(conversationId) {
+        this.selected = { id: conversationId, status: 'closed' }
+        this.error = ''
+        try {
+            await this.loadMessages()
+        } catch (error) {
+            this.selected = null
+            this.error = error.message || 'Het gesprek kon niet worden opgehaald.'
         }
     },
     async loadMessages() {

@@ -60,7 +60,8 @@ class SiteChatController extends Controller
         });
 
         $request->session()->put(self::SESSION_KEY, $conversation->id);
-        $discordNotifier->sendNewConversation($conversation);
+        $chatUrl = route('portal.admin.live-chat.index', ['conversation' => $conversation->id]);
+        $discordNotifier->sendNewConversation($conversation, $chatUrl);
 
         return response()->json([
             'conversation' => $this->presentConversation($conversation->load('assignedStaff')),

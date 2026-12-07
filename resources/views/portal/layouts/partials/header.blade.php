@@ -7,7 +7,7 @@
     $pageHeading = trim(preg_replace('/\s+/', ' ', strip_tags($pageHeading)));
 @endphp
 <header class="omt-topbar sticky top-0 z-30">
-    <div class="omt-topbar-inner mx-auto flex min-h-[4.5rem] max-w-[1440px] items-center gap-x-4 px-4 sm:px-6 xl:px-10">
+    <div class="omt-topbar-inner mx-auto flex min-h-[5.125rem] max-w-[1440px] items-center gap-x-4 px-4 sm:px-6 xl:px-10">
         <button type="button" @click="sidebarOpen = true" class="omt-menu-button -ml-2 rounded-md p-2 lg:hidden">
             <span class="sr-only">Menu openen</span>
             <x-heroicon-o-bars-3 class="h-6 w-6" />

@@ -50,9 +50,12 @@
                     <header class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-4 dark:border-gray-700">
                         <div>
                             <h2 class="font-semibold text-gray-900 dark:text-white" x-text="selected.visitor_name"></h2>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">Bezoeker op vunex.nl</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">
+                                <span x-show="selected.status === 'open'">Bezoeker op vunex.nl</span>
+                                <span x-show="selected.status === 'closed'">Gesloten gesprek</span>
+                            </p>
                         </div>
-                        <button type="button" @click="closeConversation()" class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Gesprek sluiten</button>
+                        <button x-show="selected.status === 'open'" type="button" @click="closeConversation()" class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Gesprek sluiten</button>
                     </header>
                     <div class="flex-1 space-y-3 overflow-y-auto bg-gray-50/70 p-4 dark:bg-gray-900/30" x-ref="messages">
                         <template x-for="message in messages" :key="message.id">
@@ -65,7 +68,7 @@
                             </article>
                         </template>
                     </div>
-                    <form @submit.prevent="reply()" class="flex gap-2 border-t border-gray-200 p-3 dark:border-gray-700">
+                    <form x-show="selected.status === 'open'" @submit.prevent="reply()" class="flex gap-2 border-t border-gray-200 p-3 dark:border-gray-700">
                         <label class="sr-only" for="staff-chat-message">Bericht aan bezoeker</label>
                         <input id="staff-chat-message" x-model="draft" maxlength="2000" required placeholder="Typ je antwoord..." class="min-w-0 flex-1 rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
                         <button type="submit" :disabled="sending" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50">Verstuur</button>
