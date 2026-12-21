@@ -1,5 +1,6 @@
+@php($navigation = \App\Support\PortalNavigation::for(auth()->user()))
 <!DOCTYPE html>
-<html lang="nl" class="h-full">
+<html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +14,7 @@
         <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     @endunless
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#19382e">
+    <meta name="theme-color" content="#f5f4ef">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +22,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"></noscript>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('site.partials.theme', ['content' => null])
     @include('portal.layouts.partials.branding')
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -30,8 +32,7 @@
         }
     </script>
 </head>
-<body class="omt-app h-full text-gray-900 dark:text-gray-100" x-data="{
-    sidebarOpen: false,
+<body class="omt-app site-portal" x-data="{
     darkMode: document.documentElement.classList.contains('dark'),
     toggleDarkMode() {
         this.darkMode = !this.darkMode;
@@ -63,17 +64,23 @@
             </script>
         @endpush
     @endif
-    @include('portal.layouts.partials.sidebar')
+    @include('portal.layouts.partials.header')
 
-    <div class="omt-app-frame min-h-full lg:pl-[17rem]">
-        @include('portal.layouts.partials.header')
+    <main>
+        @hasSection('hero')
+            @yield('hero')
+        @else
+            @include('portal.layouts.partials.page-hero')
+        @endif
 
-        <main class="omt-main-content mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 xl:px-10">
+        <div class="omt-main-content">
             <div class="animate-omt-rise">
                 @yield('content')
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
+
+    @include('site.partials.footer', ['content' => null, 'withChat' => false])
 
     @stack('scripts')
     <x-notification/>

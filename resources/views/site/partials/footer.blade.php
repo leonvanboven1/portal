@@ -26,4 +26,6 @@
         @endforeach
     </div>
 </footer>
-@include('site.partials.chat-widget')
+@if ($withChat ?? true)
+    @include('site.partials.chat-widget')
+@endif

@@ -15,10 +15,17 @@
                     <x-heroicon-o-user class="h-4 w-4"/>
                     Mijn gegevens
                 </a>
-                <a href="{{ route('dashboard') }}">
-                    <x-heroicon-o-squares-2x2 class="h-4 w-4"/>
-                    Naar het panel
-                </a>
+                @if ($inPortal ?? false)
+                    <a href="{{ route('site.home') }}">
+                        <x-heroicon-o-arrow-left class="h-4 w-4"/>
+                        Terug naar de Vunex-website
+                    </a>
+                @else
+                    <a href="{{ route('dashboard') }}">
+                        <x-heroicon-o-squares-2x2 class="h-4 w-4"/>
+                        Naar het panel
+                    </a>
+                @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit">

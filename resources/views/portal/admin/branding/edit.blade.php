@@ -58,16 +58,16 @@
                     </div>
                 </div>
 
-                <!-- Sidebar colour -->
+                <!-- Colour of the dark surfaces -->
                 <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
                     <div class="border-b border-gray-200 px-4 py-5 sm:px-6 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Zijbalkkleur</h3>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kies de achtergrondkleur van de navigatie. De standaard is grafiet.</p>
+                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Kleur van donkere vlakken</h3>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de welkomstbalk op het overzicht en van andere donkere vlakken. De tekst erop is licht, dus kies een donkere kleur.</p>
                     </div>
                     <div class="px-4 py-5 sm:p-6">
-                        <label for="sidebar_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Navigatiekleur</label>
+                        <label for="sidebar_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Vlakkleur</label>
                         <div class="mt-1.5 flex items-center gap-3">
-                            <input type="color" x-model="sidebarColor" aria-label="Kies de zijbalkkleur"
+                            <input type="color" x-model="sidebarColor" aria-label="Kies de kleur van donkere vlakken"
                                    class="h-10 w-14 cursor-pointer rounded-md border-0 bg-transparent p-0 ring-1 ring-inset ring-gray-300 dark:ring-gray-700">
                             <input type="text" id="sidebar_color" name="sidebar_color" x-model="sidebarColor" maxlength="7" required
                                    class="block w-32 rounded-md border-0 bg-white px-3 py-2 font-mono text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 dark:bg-gray-800 dark:text-white dark:ring-gray-700 dark:focus:ring-indigo-400">
@@ -81,7 +81,7 @@
                         @enderror
                         <div class="mt-5 flex max-w-sm items-center gap-3 rounded-lg p-4" :style="{ backgroundColor: sidebarColor }">
                             <span class="h-8 w-8 rounded-md bg-white/10"></span>
-                            <span class="text-sm font-semibold text-white">Navigatievoorbeeld</span>
+                            <span class="text-sm font-semibold text-white">Voorbeeld van een vlak</span>
                             <span class="ml-auto h-2 w-2 rounded-full" :style="{ backgroundColor: color }"></span>
                         </div>
                     </div>
@@ -91,7 +91,7 @@
                 <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
                     <div class="border-b border-gray-200 px-4 py-5 sm:px-6 dark:border-gray-700">
                         <h3 class="text-base font-semibold text-gray-900 dark:text-white">Logo</h3>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Wordt getoond op de Vunex-website, in de zijbalk, op de inlogpagina en als icoon in het browsertabblad.</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Wordt getoond op de Vunex-website, in het portaal, op de inlogpagina en als icoon in het browsertabblad.</p>
                     </div>
                     <div class="space-y-5 px-4 py-5 sm:p-6">
                         <div class="flex items-center gap-4">

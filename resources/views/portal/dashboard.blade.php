@@ -3,6 +3,26 @@
 @section('title', 'Overzicht')
 @section('header', 'Overzicht')
 
+@section('hero')
+    <section class="omt-dashboard-intro">
+        <div class="flex min-w-0 items-center gap-4">
+            <div class="omt-dashboard-avatar-wrap">
+                <img src="https://mc-heads.net/avatar/{{ auth()->user()->minecraft_username }}/64" alt=""
+                     class="omt-pixel omt-dashboard-avatar h-16 w-16">
+            </div>
+            <div class="min-w-0">
+                <p class="site-eyebrow"><span></span> JOUW STADSPORTAAL</p>
+                <h1 class="omt-welcome-title">Hoi {{ auth()->user()->name }}</h1>
+                <p class="omt-welcome-subtitle">Welkom terug, <span class="font-mono">{{ auth()->user()->minecraft_username }}</span>.</p>
+            </div>
+        </div>
+        <div class="omt-date-stamp" aria-label="Vandaag">
+            <span class="omt-date-day">{{ now()->format('d') }}</span>
+            <span class="omt-date-month">{{ ucfirst(now()->translatedFormat('M Y')) }}</span>
+        </div>
+    </section>
+@endsection
+
 @section('content')
     @php
         $user = auth()->user();
@@ -25,24 +45,6 @@
             $user->can('use-education') ? ['label' => 'Opleidingen', 'detail' => 'Jouw leerroute', 'href' => route('portal.education.index'), 'icon' => 'academic-cap'] : null,
         ]);
     @endphp
-
-    <div class="omt-dashboard-intro">
-        <div class="flex min-w-0 items-center gap-4">
-            <div class="omt-dashboard-avatar-wrap">
-                <img src="https://mc-heads.net/avatar/{{ $user->minecraft_username }}/64" alt=""
-                     class="omt-pixel omt-dashboard-avatar h-16 w-16">
-            </div>
-            <div class="min-w-0">
-                <p class="omt-eyebrow">JOUW STADSPORTAAL</p>
-                <h2 class="omt-welcome-title">Hoi {{ $user->name }}</h2>
-                <p class="omt-welcome-subtitle">Welkom terug, <span class="font-mono">{{ $user->minecraft_username }}</span>.</p>
-            </div>
-        </div>
-        <div class="omt-date-stamp" aria-label="Vandaag">
-            <span class="omt-date-day">{{ now()->format('d') }}</span>
-            <span class="omt-date-month">{{ ucfirst(now()->translatedFormat('M Y')) }}</span>
-        </div>
-    </div>
 
     <dl class="omt-stat-grid">
         @foreach ($stats as $stat)

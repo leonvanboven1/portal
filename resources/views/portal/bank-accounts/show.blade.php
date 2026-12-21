@@ -16,9 +16,9 @@
         <!-- Account Header Card -->
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
             <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex flex-wrap items-center gap-3">
                             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $account['name'] }}</h1>
                             <div class="flex items-center gap-2">
                                 <span @class([
@@ -33,7 +33,7 @@
                                 </span>
                             </div>
                         </div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 font-mono">{{ $account['uuid'] }}</p>
+                        <p class="break-all text-sm text-gray-500 dark:text-gray-400 font-mono">{{ $account['uuid'] }}</p>
                     </div>
                     <div class="flex items-center gap-6">
 {{--                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">--}}
