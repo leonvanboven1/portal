@@ -26,7 +26,7 @@ class BrandingController extends Controller
         ], [
             'accent_color.required' => 'Kies een accentkleur.',
             'accent_color.regex' => 'De accentkleur moet een hexcode zijn, bijvoorbeeld #bd654b.',
-            'sidebar_color.regex' => 'De kleur van donkere vlakken moet een hexcode zijn, bijvoorbeeld #25292f.',
+            'sidebar_color.regex' => 'De kleur van donkere vlakken moet een hexcode zijn, bijvoorbeeld #19382e.',
             'logo.image' => 'Het logo moet een afbeelding zijn.',
             'logo.mimes' => 'Het logo moet een PNG, JPG, WebP of GIF zijn.',
             'logo.max' => 'Het logo mag maximaal 1 MB zijn.',

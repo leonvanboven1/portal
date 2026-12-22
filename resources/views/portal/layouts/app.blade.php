@@ -21,22 +21,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('site.partials.theme', ['content' => null])
     @include('portal.layouts.partials.branding')
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
 </head>
-<body class="omt-app site-portal" x-data="{
-    darkMode: document.documentElement.classList.contains('dark'),
-    toggleDarkMode() {
-        this.darkMode = !this.darkMode;
-        localStorage.theme = this.darkMode ? 'dark' : 'light';
-        document.documentElement.classList.toggle('dark', this.darkMode);
-    }
-}">
+<body class="omt-app site-portal" x-data="{ menuOpen: false }" @keydown.escape.window="menuOpen = false">
     @if (auth()->user()->can('manage-live-chat'))
         @push('scripts')
             <script>
@@ -61,23 +47,27 @@
             </script>
         @endpush
     @endif
-    @include('portal.layouts.partials.header')
+    @include('portal.layouts.partials.navigation')
 
-    <main>
-        @hasSection('hero')
-            @yield('hero')
-        @else
-            @include('portal.layouts.partials.page-hero')
-        @endif
+    <div class="portal-frame">
+        @include('portal.layouts.partials.header')
 
-        <div class="omt-main-content">
-            <div class="animate-omt-rise">
-                @yield('content')
+        <main>
+            @hasSection('hero')
+                @yield('hero')
+            @else
+                @include('portal.layouts.partials.page-hero')
+            @endif
+
+            <div class="omt-main-content">
+                <div class="animate-omt-rise">
+                    @yield('content')
+                </div>
             </div>
-        </div>
-    </main>
+        </main>
 
-    @include('site.partials.footer', ['content' => null, 'withChat' => false])
+        @include('site.partials.footer', ['content' => null, 'withChat' => false])
+    </div>
 
     @stack('scripts')
     <x-notification/>

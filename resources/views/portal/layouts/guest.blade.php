@@ -12,22 +12,8 @@
     @endunless
     @include('site.partials.fonts')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
 </head>
-<body class="site-auth-page min-h-full" x-data="{
-    darkMode: document.documentElement.classList.contains('dark'),
-    toggleDarkMode() {
-        this.darkMode = !this.darkMode;
-        localStorage.theme = this.darkMode ? 'dark' : 'light';
-        document.documentElement.classList.toggle('dark', this.darkMode);
-    }
-}">
+<body class="site-auth-page min-h-full">
     <header class="site-header site-auth-header">
         <a href="{{ route('site.home') }}" class="site-brand" aria-label="Vunex — home">
             <span class="site-brand-mark">

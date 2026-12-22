@@ -13,8 +13,10 @@ use Illuminate\Support\Facades\Schema;
 class BrandingSetting extends Model
 {
     public const DEFAULT_ACCENT = '#bd654b';
-    public const DEFAULT_SIDEBAR = '#25292f';
+    public const DEFAULT_SIDEBAR = '#19382e';
 
+    // The default before the portal turned green; saving the form stored it in many portals.
+    private const FORMER_DEFAULT_SIDEBAR = '#25292f';
 
     // How far each shade is mixed towards white (positive) or black (negative); 600 is the chosen colour.
     private const SHADES = [
@@ -52,6 +54,14 @@ class BrandingSetting extends Model
     private static function cacheKey(): string
     {
         return 'branding_settings:'.(tenant()?->getTenantKey() ?? 'central');
+    }
+
+    /** The chosen colour of the dark surfaces, or null for the default. */
+    public function surfaceColor(): ?string
+    {
+        $color = strtolower((string) $this->sidebar_color);
+
+        return in_array($color, ['', self::DEFAULT_SIDEBAR, self::FORMER_DEFAULT_SIDEBAR], true) ? null : $color;
     }
 
     public function hasCustomAccent(): bool

@@ -9,7 +9,7 @@
         <form action="{{ route('portal.admin.branding.update') }}" method="POST" enctype="multipart/form-data"
               x-data="{
                   color: @js(old('accent_color', $branding->accent_color ?? \App\Models\BrandingSetting::DEFAULT_ACCENT)),
-                  sidebarColor: @js(old('sidebar_color', $branding->sidebar_color ?? \App\Models\BrandingSetting::DEFAULT_SIDEBAR)),
+                  sidebarColor: @js(old('sidebar_color', $branding->surfaceColor() ?? \App\Models\BrandingSetting::DEFAULT_SIDEBAR)),
                   logoPreview: @js($branding->logo_path ? $branding->logoUrl() : null),
                   removeLogo: false,
                   pickLogo(event) {
@@ -61,7 +61,7 @@
                 <div class="portal-card">
                     <div class="portal-card-head">
                         <h3 class="portal-card-title">Kleur van donkere vlakken</h3>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de welkomstbalk op het overzicht en van andere donkere vlakken. De tekst erop is licht, dus kies een donkere kleur.</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de saldokaart op het overzicht en van je hoofdrekening. De tekst erop is licht, dus kies een donkere kleur.</p>
                     </div>
                     <div class="portal-card-body">
                         <label for="sidebar_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Vlakkleur</label>
@@ -72,7 +72,7 @@
                                    class="block w-32 rounded-md border-0 bg-white px-3 py-2 font-mono text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 dark:bg-gray-800 dark:text-white dark:ring-gray-700 dark:focus:ring-indigo-400">
                             <button type="button" @click="sidebarColor = @js(\App\Models\BrandingSetting::DEFAULT_SIDEBAR)"
                                     class="text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-                                Grafiet
+                                Standaard
                             </button>
                         </div>
                         @error('sidebar_color')

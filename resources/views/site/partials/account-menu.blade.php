@@ -1,4 +1,5 @@
 <div class="site-account">
+    @include('site.partials.theme-toggle')
     @auth
         <div class="site-account-menu" x-data="{ open: false }" @keydown.escape.window="open = false">
             <button type="button" class="site-account-trigger" @click="open = !open" :aria-expanded="open" aria-haspopup="true">

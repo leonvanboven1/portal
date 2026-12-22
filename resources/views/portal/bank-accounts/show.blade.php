@@ -17,12 +17,12 @@
                             <div class="flex items-center gap-2">
                                 <span @class([
                                     'inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset',
-                                    'bg-red-400/10 text-red-400 ring-red-400/20' => $account['frozen'],
-                                    'bg-green-400/10 text-green-400 ring-green-400/20' => !$account['frozen'],
+                                    'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/20' => $account['frozen'],
+                                    'bg-green-50 text-green-700 ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20' => !$account['frozen'],
                                 ])>
                                     {{ $account['frozen'] ? 'Bevroren' : 'Actief' }}
                                 </span>
-                                <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-indigo-400/10 text-indigo-400 ring-indigo-400/20">
+                                <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20">
                                     {{ \App\Support\BankLabels::account($account['type']) }}
                                 </span>
                             </div>
