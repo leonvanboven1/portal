@@ -13,6 +13,8 @@ if [ "${PORTAL_SKIP_BOOT:-0}" != "1" ]; then
     if php artisan portal:wait-for-database --timeout="${PORTAL_DB_TIMEOUT:-60}"; then
         if grep -Eq '^APP_KEY=.+' .env 2>/dev/null || [ -n "${APP_KEY:-}" ]; then
             php artisan migrate --force
+            # Check the stored activation key again after a restart.
+            php artisan cache:forget activation >/dev/null || true
             php artisan storage:link >/dev/null 2>&1 || true
             php artisan config:cache
             php artisan route:cache

@@ -9,11 +9,6 @@ use RuntimeException;
 
 class ActivationController extends Controller
 {
-    public function show(Activation $activation)
-    {
-        return $activation->required() ? view('activation.show') : redirect()->route('site.home');
-    }
-
     public function store(Request $request, Activation $activation)
     {
         if (! $activation->required()) {
@@ -27,11 +22,11 @@ class ActivationController extends Controller
         } catch (RuntimeException $exception) {
             Log::error($exception->getMessage());
 
-            return back()->withInput()->withErrors(['key' => 'We kunnen je key nu niet controleren. Probeer het over een paar minuten opnieuw.']);
+            return back()->withInput()->withErrors(['key' => 'We kunnen je key nu niet controleren of opslaan. Probeer het over een paar minuten opnieuw.']);
         }
 
         return $valid
-            ? redirect()->route('site.home')
+            ? back()
             : back()->withInput()->withErrors(['key' => 'Deze key bestaat niet. Controleer of je hem goed hebt overgenomen.']);
     }
 }

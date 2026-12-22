@@ -866,3 +866,9 @@
 @media (max-width: 640px) {
     .portal-card-head .flex { flex-wrap: wrap; }
 }
+
+/* The popup that asks for the activation key, on top of the home page. */
+.site-activation { position: fixed; inset: 0; z-index: 9999; display: grid; overflow-y: auto; place-items: center; padding: 20px; background: rgb(20 36 29 / 58%); backdrop-filter: blur(9px); }
+.site-activation h2 { color: var(--site-ink); font-size: 28px; font-weight: 700; letter-spacing: -.045em; line-height: 1.15; }
+.site-activation p { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.site-activation form { display: grid; gap: 18px; margin-top: 24px; }

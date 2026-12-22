@@ -42,8 +42,7 @@ use App\Http\Controllers\SiteChatController;
 use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\SiteController;
 
-// A new self-hosted portal asks for its key here first (see App\Services\Activation).
-Route::get('/activeren', [ActivationController::class, 'show'])->name('activation.show');
+// The popup that asks a self-hosted portal for its key (see App\Services\Activation).
 Route::post('/activeren', [ActivationController::class, 'store'])->middleware('throttle:10,1')->name('activation.store');
 
 Route::get('branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');

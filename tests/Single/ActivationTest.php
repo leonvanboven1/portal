@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\User;
 use App\Services\Activation\KeyDatabase;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 /** Stands in for the external key database; `null` means it does not answer. */
 function fakeKeyDatabase(?array $keys): void
@@ -24,15 +26,36 @@ function fakeKeyDatabase(?array $keys): void
     });
 }
 
-beforeEach(fn () => DB::table('portal_activations')->delete());
+beforeEach(function () {
+    Storage::fake('local');
+    Cache::forget('activation');
+});
 
-it('asks for a key on every page until the portal is activated', function () {
+it('shows the key popup on every page and nothing else', function () {
     fakeKeyDatabase(['VUNEX-GOED']);
 
     foreach (['/', '/login', '/regels'] as $path) {
-        $this->get('http://portaal.test'.$path)->assertRedirect('http://portaal.test/activeren');
+        $this->get('http://portaal.test'.$path)->assertOk()
+            ->assertSee('Activeer je portaal')
+            ->assertDontSee('name="password"', false);
     }
-    $this->get('http://portaal.test/activeren')->assertOk()->assertSee('Activeer je portaal');
+    $this->getJson('http://portaal.test/')->assertStatus(503);
+    $this->post('http://portaal.test/login')->assertRedirect('http://portaal.test');
+});
+
+it('also asks portals that already have users', function () {
+    fakeKeyDatabase(['VUNEX-GOED']);
+
+    $this->actingAs(User::create([
+        'name' => 'Speler',
+        'email' => 'speler@example.com',
+        'minecraft_username' => 'Speler',
+        'minecraft_uuid' => str_repeat('a', 32),
+        'minecraft_plain_uuid' => 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        'password' => 'geheim123',
+        'token' => 'speler-token',
+        'minecraft_verified' => true,
+    ]))->get('http://portaal.test/dashboard')->assertSee('Activeer je portaal');
 });
 
 it('rejects an unknown key', function () {
@@ -40,26 +63,40 @@ it('rejects an unknown key', function () {
 
     $this->post('http://portaal.test/activeren', ['key' => 'VUNEX-FOUT'])->assertSessionHasErrors('key');
 
-    expect(DB::table('portal_activations')->count())->toBe(0);
-    $this->get('http://portaal.test/')->assertRedirect('http://portaal.test/activeren');
+    Storage::disk('local')->assertMissing('activation.key');
+    $this->get('http://portaal.test/')->assertSee('Activeer je portaal');
 });
 
-it('opens the portal for good after a valid key', function () {
+it('keeps a valid key in a file and reads it back after a restart', function () {
     fakeKeyDatabase(['VUNEX-GOED']);
 
-    $this->post('http://portaal.test/activeren', ['key' => ' vunex-goed '])->assertRedirect('http://portaal.test');
+    $this->from('http://portaal.test/regels')->post('http://portaal.test/activeren', ['key' => ' vunex-goed '])
+        ->assertRedirect('http://portaal.test/regels');
 
-    // The key database is no longer needed.
-    fakeKeyDatabase(null);
-    $this->get('http://portaal.test/')->assertOk();
-    $this->get('http://portaal.test/activeren')->assertRedirect('http://portaal.test');
+    expect(Storage::disk('local')->get('activation.key'))->toBe('VUNEX-GOED');
+
+    Cache::forget('activation');
+    $this->get('http://portaal.test/')->assertOk()->assertDontSee('Activeer je portaal');
 });
 
-it('stays closed and says so when the key database does not answer', function () {
+it('asks again when the stored key no longer exists', function () {
+    Storage::disk('local')->put('activation.key', 'VUNEX-INGETROKKEN');
+    fakeKeyDatabase(['VUNEX-GOED']);
+
+    $this->get('http://portaal.test/')->assertSee('Activeer je portaal');
+});
+
+it('stays open for an activated portal while the key database is down', function () {
+    Storage::disk('local')->put('activation.key', 'VUNEX-GOED');
     fakeKeyDatabase(null);
 
-    $this->post('http://portaal.test/activeren', ['key' => 'VUNEX-GOED'])
-        ->assertSessionHasErrors(['key' => 'We kunnen je key nu niet controleren. Probeer het over een paar minuten opnieuw.']);
+    $this->get('http://portaal.test/')->assertOk()->assertDontSee('Activeer je portaal');
+});
 
-    expect(DB::table('portal_activations')->count())->toBe(0);
+it('does not activate while the key database is down', function () {
+    fakeKeyDatabase(null);
+
+    $this->post('http://portaal.test/activeren', ['key' => 'VUNEX-GOED'])->assertSessionHasErrors('key');
+
+    Storage::disk('local')->assertMissing('activation.key');
 });

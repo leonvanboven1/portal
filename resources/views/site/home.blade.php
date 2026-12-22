@@ -183,5 +183,6 @@
     </main>
 
     @include('site.partials.footer')
+    @includeWhen($askForKey ?? false, 'activation.popup')
 </body>
 </html>

@@ -34,6 +34,9 @@ php artisan portal:install --no-interaction --no-admin-link \
 # Until someone is admin, every start prints a fresh one-time admin link.
 php artisan portal:admin-link --if-no-admin
 
+# Check the stored activation key again after a restart.
+php artisan cache:forget activation >/dev/null || true
+
 php artisan config:cache >/dev/null
 php artisan route:cache >/dev/null
 php artisan view:cache >/dev/null
