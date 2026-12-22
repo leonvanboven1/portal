@@ -7,18 +7,12 @@
 @endphp
 
 @section('title', 'Plot te koop zetten')
-@section('header')
-    <div class="flex items-center gap-4">
-        <a href="{{ $backUrl }}"
-           class="group flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="w-5 h-5"/>
-            Terug naar plot
-        </a>
-    </div>
+@section('back')
+    <a href="{{ $backUrl }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar plot</a>
 @endsection
 
 @section('content')
-    <div class="max-w-3xl mx-auto space-y-6">
+    <div class="max-w-3xl space-y-6">
         <!-- Info Alert -->
         <div class="bg-blue-50 dark:bg-blue-500/10 rounded-lg p-4">
             <div class="flex">
@@ -58,7 +52,7 @@
         @endif
 
         <!-- Main Form Card -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+        <div class="portal-card">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-medium text-gray-900 dark:text-white">Plot te koop zetten</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Vul de details in voor je plot verkoop</p>
@@ -259,11 +253,11 @@
                         </p>
                         <div class="flex gap-3">
                             <a href="{{ $backUrl }}"
-                               class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                               class="portal-button portal-button-secondary">
                                 Annuleren
                             </a>
                             <button type="submit"
-                                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                                    class="portal-button">
                                 <x-heroicon-s-currency-euro class="w-4 h-4 mr-2"/>
                                 Plot te koop zetten
                             </button>

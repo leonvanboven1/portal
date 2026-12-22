@@ -1,23 +1,18 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Nieuw Bedrijf')
-@section('header', 'Nieuw Bedrijf')
+@section('title', 'Nieuw bedrijf')
+@section('header', 'Nieuw bedrijf')
+@section('lead', "Kies wat voor bedrijf je wilt starten.")
+@section('back')
+    <a href="{{ route('portal.companies.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.companies.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         <!-- Company Types Grid -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($companyTypes as $type)
-                <div class="flex flex-col bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden h-full">
+                <div class="portal-card flex flex-col overflow-hidden h-full">
                     <!-- Card Content -->
                     <div class="flex-1 p-6">
                         <!-- Type Info -->
@@ -31,7 +26,7 @@
                         <!-- Price -->
                         <div class="mb-6">
                             <div class="flex items-baseline">
-                                <span class="text-2xl font-semibold text-gray-900 dark:text-white">€{{ number_format($type->price, 2) }}</span>
+                                <span class="text-2xl font-semibold text-gray-900 dark:text-white">€ {{ number_format($type->price, 2, ',', '.') }}</span>
                                 <span class="ml-1 text-sm text-gray-500 dark:text-gray-400">eenmalig</span>
                             </div>
                         </div>
@@ -65,7 +60,7 @@
                     <!-- Card Footer -->
                     <div class="p-6 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-700 mt-auto">
                         <a href="{{ route('portal.companies.request', $type) }}"
-                           class="w-full inline-flex justify-center items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 transition-colors duration-200">
+                           class="portal-button w-full">
                             <x-heroicon-s-building-office class="h-4 w-4 mr-2"/>
                             Aanvragen
                         </a>

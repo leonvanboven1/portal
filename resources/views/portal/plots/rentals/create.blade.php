@@ -9,18 +9,12 @@
 @endphp
 
 @section('title', 'Plot te huur zetten')
-@section('header')
-    <div class="flex items-center gap-4">
-        <a href="{{ $backUrl }}"
-           class="group flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="w-5 h-5"/>
-            Terug naar plot
-        </a>
-    </div>
+@section('back')
+    <a href="{{ $backUrl }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar plot</a>
 @endsection
 
 @section('content')
-    <div class="max-w-3xl mx-auto space-y-6">
+    <div class="max-w-3xl space-y-6">
         <div class="bg-blue-50 dark:bg-blue-500/10 rounded-lg p-4">
             <div class="flex">
                 <x-heroicon-s-information-circle class="h-5 w-5 flex-shrink-0 text-blue-400 dark:text-blue-300"/>
@@ -38,7 +32,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+        <div class="portal-card">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-medium text-gray-900 dark:text-white">Plot te huur zetten</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $plot['name'] }}</p>
@@ -129,11 +123,11 @@
 
                 <div class="px-6 py-5 bg-gray-50 dark:bg-gray-800/50 flex items-center justify-end gap-3">
                     <a href="{{ $backUrl }}"
-                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                       class="portal-button portal-button-secondary">
                         Annuleren
                     </a>
                     <button type="submit"
-                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
+                            class="portal-button">
                         <x-heroicon-s-key class="w-4 h-4 mr-2"/>
                         Plot te huur zetten
                     </button>

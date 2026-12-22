@@ -4,6 +4,7 @@ namespace Tests;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Single mode: one self-hosted portal with one database, as after a fresh clone.
@@ -61,6 +62,9 @@ abstract class SingleTestCase extends BaseTestCase
         parent::setUp();
 
         $this->withoutVite();
+
+        // An activated portal, so tests never ask the real key database (ActivationTest undoes this).
+        DB::table('portal_activations')->insert(['activated_at' => now()]);
     }
 
     protected function tearDown(): void

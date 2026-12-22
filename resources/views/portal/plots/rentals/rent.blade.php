@@ -8,18 +8,12 @@
 @endphp
 
 @section('title', 'Plot huren')
-@section('header')
-    <div class="flex items-center gap-4">
-        <a href="{{ route('portal.plots.listings.index', ['soort' => 'huur']) }}"
-           class="group flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="w-5 h-5"/>
-            Terug naar de makelaar
-        </a>
-    </div>
+@section('back')
+    <a href="{{ route('portal.plots.listings.index', ['soort' => 'huur']) }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar de makelaar</a>
 @endsection
 
 @section('content')
-    <div class="max-w-4xl mx-auto space-y-6">
+    <div class="space-y-6">
         <div class="bg-yellow-50 dark:bg-yellow-500/10 rounded-lg p-4">
             <div class="flex">
                 <x-heroicon-s-exclamation-triangle class="h-5 w-5 flex-shrink-0 text-yellow-400 dark:text-yellow-300"/>
@@ -37,7 +31,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2">
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden">
+                <div class="portal-card overflow-hidden">
                     @if($offer->image_path)
                         <img src="{{ Storage::url($offer->image_path) }}" alt="Afbeelding van {{ $offer->plot_name }}"
                              class="w-full h-64 object-cover">
@@ -45,7 +39,7 @@
                     <div class="p-6">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $offer->plot_name }}</h1>
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $offer->plot_name }}</h2>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Verhuurder: {{ $offer->landlord_name }}</p>
                             </div>
                             <span class="inline-flex items-center rounded-md px-2.5 py-1.5 text-sm font-medium bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20 whitespace-nowrap">
@@ -77,9 +71,9 @@
             <form action="{{ route('portal.plots.rentals.rent', $offer) }}" method="POST" class="space-y-6"
                   x-data="{ account: @js($default['uuid'] ?? null), terms: false }">
                 @csrf
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+                <div class="portal-card">
                     <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Betaalrekening</h3>
+                        <h3 class="portal-card-title">Betaalrekening</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Hier wordt de huur elke {{ $periodWord }} van afgeschreven</p>
                     </div>
                     <div class="px-6 py-5 space-y-3">
@@ -107,7 +101,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-6 space-y-4">
+                <div class="portal-card p-6 space-y-4">
                     @if($errors->any())
                         <div class="bg-red-50 dark:bg-red-500/10 rounded-lg p-4 text-sm text-red-700 dark:text-red-200">
                             <ul class="list-disc list-inside space-y-1">
@@ -138,7 +132,7 @@
                     </label>
 
                     <button type="submit" :disabled="!account || !terms"
-                            class="w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="portal-button w-full disabled:opacity-50 disabled:cursor-not-allowed">
                         <x-heroicon-s-key class="w-4 h-4 mr-2"/>
                         Plot huren voor {{ $offer->formatted_price }} {{ $offer->period_text }}
                     </button>

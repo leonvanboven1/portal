@@ -2,69 +2,34 @@
 
 @section('title', 'Bedrijfstypes')
 @section('header', 'Bedrijfstypes')
+@section('lead', "De bedrijfsvormen die spelers kunnen aanvragen, met prijs en formulier.")
 
 @section('content')
     <div class="space-y-6">
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <!-- Total Types -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-blue-100 dark:bg-blue-500/10 rounded-lg">
-                            <x-heroicon-s-building-office class="h-6 w-6 text-blue-600 dark:text-blue-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Types</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $companyTypes->total() }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="building-office" label="Totaal Types">{{ $companyTypes->total() }}</x-portal.stat>
 
             <!-- Active Types -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-green-100 dark:bg-green-500/10 rounded-lg">
-                            <x-heroicon-s-check-badge class="h-6 w-6 text-green-600 dark:text-green-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Actieve Types</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $companyTypes->where('is_active', true)->count() }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="check-badge" label="Actieve Types">{{ $companyTypes->where('is_active', true)->count() }}</x-portal.stat>
 
             <!-- Total Companies -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg">
-                            <x-heroicon-s-building-library class="h-6 w-6 text-indigo-600 dark:text-indigo-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Bedrijven</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ \App\Models\Company::count() }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="building-library" label="Totaal Bedrijven">{{ \App\Models\Company::count() }}</x-portal.stat>
         </div>
 
         <!-- Company Types Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bedrijfstypes</h3>
+                        <h3 class="portal-card-title">Bedrijfstypes</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Beheer alle beschikbare bedrijfstypes</p>
                     </div>
                     <a href="{{ route('portal.admin.companies.types.create') }}"
-                       class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                       class="portal-button">
                         <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                        Nieuw Type
+                        Nieuw type
                     </a>
                 </div>
             </div>
@@ -95,7 +60,7 @@
                                             </div>
                                         </td>
                                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
-                                            €{{ number_format($type->price, 2) }}
+                                            € {{ number_format($type->price, 2, ',', '.') }}
                                         </td>
                                         <td class="whitespace-nowrap px-3 py-4 text-sm">
                                             <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium {{ $type->is_active
@@ -146,9 +111,9 @@
                                                 </p>
                                                 <div class="mt-6">
                                                     <a href="{{ route('portal.admin.companies.types.create') }}"
-                                                       class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                                       class="portal-button">
                                                         <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                                                        Nieuw Type
+                                                        Nieuw type
                                                     </a>
                                                 </div>
                                             </div>

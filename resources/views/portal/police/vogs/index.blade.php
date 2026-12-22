@@ -2,6 +2,7 @@
 
 @section('title', "VOG's aanvragen")
 @section('header', "VOG's aanvragen")
+@section('lead', "Beoordeel aanvragen voor een Verklaring Omtrent het Gedrag.")
 
 @section('content')
     <div class="space-y-6">
@@ -13,7 +14,7 @@
                     <x-heroicon-o-shield-check class="h-5 w-5"/>
                 </span>
                 <div>
-                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">Vraag een verklaring aan</h2>
+                    <h2 class="portal-card-title">Vraag een verklaring aan</h2>
                     <p class="mt-1 text-sm leading-6 text-gray-500 dark:text-gray-400">
                         Zoek een Minecraft-speler. Overtredingen uit de afgelopen maand tellen mee: zonder recente overtredingen is de VOG positief.
                     </p>
@@ -28,7 +29,7 @@
                            placeholder="Minecraft-naam of accountnaam"
                            class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-indigo-600 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:focus:ring-indigo-500">
                 </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                <button type="submit" class="portal-button">
                     Zoeken
                 </button>
             </form>
@@ -56,7 +57,7 @@
                         @elseif($playerVogs['automatic'])
                             <form method="POST" action="{{ route('portal.police.players.vog', $selectedPlayer) }}">
                                 @csrf
-                                <button type="submit" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                                <button type="submit" class="portal-button">
                                     <x-heroicon-s-document-check class="h-4 w-4"/>
                                     VOG aanvragen
                                 </button>

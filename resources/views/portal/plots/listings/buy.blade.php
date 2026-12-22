@@ -1,18 +1,12 @@
 @extends('portal.layouts.app')
 
 @section('title', 'Plot kopen')
-@section('header')
-    <div class="flex items-center gap-4">
-        <a href="{{ route('portal.plots.listings.index') }}"
-           class="group flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="w-5 h-5"/>
-            Terug naar overzicht
-        </a>
-    </div>
+@section('back')
+    <a href="{{ route('portal.plots.listings.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
 @endsection
 
 @section('content')
-    <div class="max-w-4xl mx-auto space-y-6">
+    <div class="space-y-6">
         <!-- Warning Alert -->
         <div class="bg-yellow-50 dark:bg-yellow-500/10 rounded-lg p-4">
             <div class="flex">
@@ -32,7 +26,7 @@
             <!-- Plot Details -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Plot Info Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden">
+                <div class="portal-card overflow-hidden">
                     @if($listing->image_path)
                         <img src="{{ Storage::url($listing->image_path) }}"
                              alt="Afbeelding van {{ $listing->plot_name }}"
@@ -42,7 +36,7 @@
                     <div class="p-6">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $listing->plot_name }}</h1>
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $listing->plot_name }}</h2>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                     Verkoper: {{ $listing->seller_name }}
                                 </p>
@@ -105,9 +99,9 @@
             <!-- Purchase Summary -->
             <div class="space-y-6">
                 <!-- Transaction Summary -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+                <div class="portal-card">
                     <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Transactie overzicht</h3>
+                        <h3 class="portal-card-title">Transactie overzicht</h3>
                     </div>
                     <div class="px-6 py-5">
                         <dl class="space-y-4">
@@ -134,9 +128,9 @@
                 </div>
 
                 <!-- Bank Account Selection -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+                <div class="portal-card">
                     <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Betaalrekening</h3>
+                        <h3 class="portal-card-title">Betaalrekening</h3>
                         <p class="mt-1 text-sm text-gray-500">Selecteer de bankrekening waarmee je wilt betalen</p>
                     </div>
                     <div class="px-6 py-5">
@@ -194,7 +188,7 @@
                 </div>
 
                 <!-- Confirmation -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+                <div class="portal-card">
                     <div class="p-6">
                         <div class="space-y-4">
                             @if($errors->any())
@@ -262,7 +256,7 @@
                                 </div>
 
                                 <button type="submit"
-                                        class="mt-4 w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                                        class="portal-button mt-4 w-full">
                                     Plot kopen voor {{ $listing->formatted_price }}
                                 </button>
 

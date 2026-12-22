@@ -2,22 +2,14 @@
 
 @section('title', 'Bedrijvenregister')
 @section('header', 'Bedrijvenregister')
+@section('lead', "Zoek een onderneming op naam, KvK-nummer of activiteit.")
 
 @section('content')
     <div class="space-y-6" x-data="companyRegistry"
          data-search-url="{{ route('portal.companies.registry.search', [], false) }}"
          data-detail-url="{{ route('portal.companies.registry.show', ['company' => '__ID__'], false) }}">
-        <section class="omt-registry-hero">
-            <span class="omt-registry-icon"><x-heroicon-o-building-library class="h-6 w-6"/></span>
-            <div>
-                <p class="omt-eyebrow">KAMER VAN KOOPHANDEL</p>
-                <h2>Bedrijven in de stad.</h2>
-                <p>Zoek een onderneming op naam, KvK-nummer of activiteit en bekijk de bedrijfsgegevens.</p>
-            </div>
-        </section>
-
         <section class="rounded-xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800" aria-label="Zoek bedrijven">
-            <div class="px-4 py-5 sm:p-6">
+            <div class="portal-card-body">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <!-- Search Input (make it span 2 columns on sm screens) -->
                     <div class="sm:col-span-2">
@@ -73,7 +65,7 @@
             <div x-cloak x-show="error" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200" role="alert" x-text="error"></div>
             <p class="sr-only" aria-live="polite" x-text="loading ? 'Bedrijven laden' : `${companies.total} bedrijven gevonden`"></p>
             <template x-if="!loading && !error && companies.data.length === 0">
-                <div class="text-center bg-white dark:bg-gray-800 shadow-sm rounded-lg px-4 py-12">
+                <div class="portal-card text-center px-4 py-12">
                     <x-heroicon-o-building-office class="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500"/>
                     <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Geen bedrijven gevonden</h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -86,7 +78,7 @@
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     <template x-for="company in companies.data" :key="company.id">
                         <article class="rounded-xl border border-gray-100 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
-                            <div class="px-4 py-5 sm:p-6">
+                            <div class="portal-card-body">
                                 <div class="flex items-start justify-between">
                                     <div class="space-y-1">
                                         <h3 class="text-lg font-medium text-gray-900 dark:text-white" x-text="company.name"></h3>
@@ -126,7 +118,7 @@
             </template>
 
             <!-- Loading State -->
-            <div x-show="loading" class="rounded-lg bg-white py-12 text-center shadow-sm dark:bg-gray-800" role="status">
+            <div x-show="loading" class="portal-card py-12 text-center" role="status">
                 <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm text-indigo-600 dark:text-indigo-400 transition ease-in-out duration-150 cursor-not-allowed">
                     <svg class="animate-spin -ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -137,7 +129,7 @@
             </div>
 
             <!-- Pagination -->
-            <div x-cloak x-show="!loading && !error && companies.data.length > 0" class="flex flex-col items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:flex-row">
+            <div x-cloak x-show="!loading && !error && companies.data.length > 0" class="portal-card flex flex-col items-center justify-between gap-3 border border-gray-200 px-4 py-3 dark:border-gray-700 sm:flex-row">
                 <p class="text-sm text-gray-500 dark:text-gray-400">
                     Pagina <span class="font-semibold text-gray-900 dark:text-white" x-text="companies.current_page"></span>
                     van <span class="font-semibold text-gray-900 dark:text-white" x-text="companies.last_page"></span>

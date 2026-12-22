@@ -2,21 +2,16 @@
 
 @section('title', 'Opleidingen beheren')
 @section('header', 'Opleidingen beheren')
+@section('lead', "Stel stappen, studieduur, kosten en toegang tot bedrijfsaanvragen in.")
+
+@section('actions')
+    <a href="{{ route('portal.admin.education.create') }}" class="portal-button">
+        <x-heroicon-s-plus class="h-4 w-4"/> Opleiding toevoegen
+    </a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <section class="omt-education-admin-hero">
-            <div>
-                <p class="omt-eyebrow">BEHEER / ONTWIKKELING</p>
-                <h2>Opleidingsroute samenstellen</h2>
-                <p>Stel stappen, studieduur, kosten en toegang tot bedrijfsaanvragen in.</p>
-            </div>
-            <a href="{{ route('portal.admin.education.create') }}" class="omt-education-primary-action">
-                <x-heroicon-s-plus class="h-4 w-4" />
-                Opleiding toevoegen
-            </a>
-        </section>
-
         <section class="omt-education-admin-list" aria-labelledby="education-admin-list-title">
             <div class="omt-education-admin-list-heading">
                 <div>

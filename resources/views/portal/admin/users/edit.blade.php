@@ -1,44 +1,37 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Gebruiker Bewerken')
-@section('header')
-    <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $user->minecraft_username }} Bewerken</h1>
-        <a href="{{ route('portal.admin.users.show', $user) }}" 
-           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
-            <x-heroicon-s-x-mark class="h-4 w-4 mr-2"/>
-            Annuleren
-        </a>
-    </div>
+@section('title', 'Gebruiker bewerken')
+@section('header', $user->minecraft_username)
+@section('back')
+    <a href="{{ route('portal.admin.users.show', $user) }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar details</a>
+@endsection
+@section('actions')
+    <a href="{{ route('portal.admin.users.show', $user) }}" 
+       class="portal-button portal-button-secondary">
+        <x-heroicon-s-x-mark class="h-4 w-4 mr-2"/>
+        Annuleren
+    </a>
 @endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.admin.users.show', $user) }}" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1" />
-                Terug naar details
-            </a>
-        </div>
-
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- Left Column - Main Info -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Basic Info Form -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="portal-card">
+                    <div class="portal-card-head">
                         <div class="flex items-center gap-x-4">
                             <img src="https://crafatar.com/avatars/{{ $user->minecraft_uuid }}?overlay=true&size=128"
                                  alt="{{ $user->minecraft_username }}"
                                  class="h-16 w-16 rounded-lg bg-gray-50 dark:bg-gray-800">
                             <div>
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Basis Informatie</h3>
+                                <h3 class="portal-card-title">Basisinformatie</h3>
                                 <p class="mt-1 text-sm text-gray-500">Bewerk de basis gegevens van de gebruiker</p>
                             </div>
                         </div>
                     </div>
-                    <form action="{{ route('portal.admin.users.update', $user) }}" method="POST" class="px-4 py-5 sm:p-6">
+                    <form action="{{ route('portal.admin.users.update', $user) }}" method="POST" class="portal-card-body">
                         @csrf
                         @method('PUT')
 
@@ -75,7 +68,7 @@
 
                             <!-- Minecraft Username -->
                             <div>
-                                <label for="minecraft_username" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Minecraft Gebruikersnaam</label>
+                                <label for="minecraft_username" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Minecraft-gebruikersnaam</label>
                                 <div class="mt-1">
                                     <input type="text" 
                                            name="minecraft_username" 
@@ -89,7 +82,7 @@
                             </div>
 
                             <div class="flex justify-end">
-                                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                                <button type="submit" class="portal-button">
                                     <x-heroicon-s-check class="h-4 w-4 mr-2"/>
                                     Opslaan
                                 </button>
@@ -99,11 +92,11 @@
                 </div>
 
                 <!-- Current Stats -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Huidige Statistieken</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Huidige statistieken</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Huidige baan</dt>
@@ -129,11 +122,11 @@
             <!-- Right Column -->
             <div class="space-y-6">
                 <!-- Role Assignment -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Rollen Toewijzen</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Rollen toewijzen</h3>
                     </div>
-                    <form action="{{ route('portal.admin.users.roles.update', $user) }}" method="POST" class="px-4 py-5 sm:p-6">
+                    <form action="{{ route('portal.admin.users.roles.update', $user) }}" method="POST" class="portal-card-body">
                         @csrf
 
                         <div class="space-y-4">
@@ -166,20 +159,20 @@
                         </div>
 
                         <div class="mt-6 flex justify-end">
-                            <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                            <button type="submit" class="portal-button">
                                 <x-heroicon-s-check class="h-4 w-4 mr-2"/>
-                                Rollen Opslaan
+                                Rollen opslaan
                             </button>
                         </div>
                     </form>
                 </div>
 
                 <!-- Stats Overview -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Statistieken</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Statistieken</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="space-y-4">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Account Status</dt>

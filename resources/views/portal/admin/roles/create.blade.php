@@ -1,27 +1,22 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Nieuwe Rol')
-@section('header', 'Nieuwe Rol Aanmaken')
+@section('title', 'Nieuwe rol')
+@section('header', 'Nieuwe rol')
+@section('back')
+    <a href="{{ route('portal.admin.roles.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.admin.roles.index') }}" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1" />
-                Terug naar overzicht
-            </a>
-        </div>
-
         <!-- Create Role Form -->
         <form action="{{ route('portal.admin.roles.store') }}" method="POST" class="space-y-6">
             @csrf
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Rol Informatie</h3>
+            <div class="portal-card">
+                <div class="portal-card-head">
+                    <h3 class="portal-card-title">Rolinformatie</h3>
                 </div>
-                <div class="px-4 py-5 sm:p-6 space-y-6">
+                <div class="portal-card-body space-y-6">
                     <!-- Name -->
                     <div>
                         <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Naam</label>
@@ -60,9 +55,9 @@
 
             <!-- Submit Button -->
             <div class="flex justify-end">
-                <button type="submit" class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                <button type="submit" class="portal-button">
                     <x-heroicon-s-check class="h-4 w-4 mr-2" />
-                    Rol Aanmaken
+                    Rol aanmaken
                 </button>
             </div>
         </form>

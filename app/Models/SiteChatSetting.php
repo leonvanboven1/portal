@@ -12,6 +12,6 @@ class SiteChatSetting extends Model
 
     public static function current(): self
     {
-        return self::firstOrCreate(['id' => 1]);
+        return self::query()->oldest('id')->first() ?? self::create();
     }
 }

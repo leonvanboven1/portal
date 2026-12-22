@@ -102,7 +102,7 @@ it('sends a Discord embed when a new livechat starts', function () {
         && str_contains($request['embeds'][0]['fields'][3]['value'], '?conversation=')
         && $request['allowed_mentions']['parse'] === []);
 
-    expect(SiteChatSetting::query()->value('webhook_url'))->not->toBe($webhookUrl);
+    expect(SiteChatSetting::query()->toBase()->value('webhook_url'))->not->toBe($webhookUrl);
 });
 
 it('sends one Discord embed when staff closes a livechat', function () {

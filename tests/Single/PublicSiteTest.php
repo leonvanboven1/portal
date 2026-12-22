@@ -212,7 +212,7 @@ it('stores Discord livechat webhooks encrypted and only accepts Discord webhook 
         ->assertSessionHas('success', 'De livechat-instellingen zijn bijgewerkt.');
 
     expect(SiteChatSetting::current()->webhook_url)->toBe($webhookUrl)
-        ->and(SiteChatSetting::query()->value('webhook_url'))->not->toBe($webhookUrl);
+        ->and(SiteChatSetting::query()->toBase()->value('webhook_url'))->not->toBe($webhookUrl);
 
     $this->put('http://portaal.test/portal/admin/settings/site-chat', [
         'webhook_url' => 'https://example.com/api/webhooks/123/secret',

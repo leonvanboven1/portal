@@ -15,12 +15,13 @@
 
 @section('title', 'Mijn huur')
 @section('header', 'Mijn huur')
+@section('lead', "De plots die je huurt en verhuurt, met wanneer de volgende betaling is.")
 
 @section('content')
     <div class="space-y-8">
         <section class="space-y-4">
             <div class="flex items-center justify-between">
-                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Plots die ik huur</h2>
+                <h2 class="portal-card-title">Plots die ik huur</h2>
                 @can('use-broker')
                     <a href="{{ route('portal.plots.listings.index', ['soort' => 'huur']) }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">Plots te huur bekijken</a>
                 @endcan
@@ -116,7 +117,7 @@
 
         @if($letting->isNotEmpty() || $offers->isNotEmpty())
             <section class="space-y-4">
-                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Plots die ik verhuur</h2>
+                <h2 class="portal-card-title">Plots die ik verhuur</h2>
 
                 @if($letting->isNotEmpty())
                     <div class="{{ $card }} overflow-x-auto">

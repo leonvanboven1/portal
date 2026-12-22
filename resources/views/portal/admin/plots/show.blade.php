@@ -1,16 +1,16 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Plot Details')
-@section('header', 'Plot Details')
+@section('title', 'Plot')
+@section('header', 'Plot')
 
 @section('content')
     <div class="space-y-6">
         <!-- Plot Details -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Plot Informatie</h3>
+                        <h3 class="portal-card-title">Plotinformatie</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $plot['name'] }}</p>
                     </div>
                     @if($brokerEnabled)
@@ -25,7 +25,7 @@
                             </span>
                             @if($rentalOffer->activeRental)
                                 <a href="{{ route('portal.plots.rentals.index') }}"
-                                   class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-600">
+                                   class="portal-button portal-button-secondary">
                                     Huur beheren
                                 </a>
                             @else
@@ -34,14 +34,14 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                            class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-600">
+                                            class="portal-button portal-button-secondary">
                                         Niet meer verhuren
                                     </button>
                                 </form>
                             @endif
                         @else
                             <a href="{{ route('portal.admin.plots.rentals.create', $plot['name']) }}"
-                               class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-600">
+                               class="portal-button portal-button-secondary">
                                 <x-heroicon-m-key class="h-4 w-4"/>
                                 Verhuren
                             </a>
@@ -56,14 +56,14 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                            class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-600">
+                                            class="portal-button portal-button-secondary">
                                         Van de markt halen
                                     </button>
                                 </form>
                             </div>
                         @else
                             <a href="{{ route('portal.admin.plots.listings.create', $plot['name']) }}"
-                               class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                               class="portal-button">
                                 <x-heroicon-m-currency-euro class="h-4 w-4"/>
                                 Te koop zetten
                             </a>
@@ -72,7 +72,7 @@
                     @endif
                 </div>
             </div>
-            <div class="px-4 py-5 sm:p-6">
+            <div class="portal-card-body">
                 <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                     <div>
                         <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Beschrijving</dt>
@@ -94,11 +94,11 @@
         </div>
 
         <!-- Add this section after the basic plot info -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg mt-6">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Plot Flags & Details</h3>
+        <div class="portal-card mt-6">
+            <div class="portal-card-head">
+                <h3 class="portal-card-title">Plot Flags & Details</h3>
             </div>
-            <div class="px-4 py-5 sm:p-6">
+            <div class="portal-card-body">
                 <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                     <!-- Location Details -->
                     <div class="sm:col-span-2">
@@ -152,16 +152,16 @@
         <!-- Users Grid -->
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <!-- Owners Card -->
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+            <div class="portal-card">
+                <div class="portal-card-head">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <x-heroicon-s-user class="h-5 w-5 text-gray-400 dark:text-gray-500"/>
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Eigenaren</h3>
+                            <h3 class="portal-card-title">Eigenaren</h3>
                         </div>
                         <button type="button" 
                                 onclick="document.getElementById('add-owner-modal').classList.remove('hidden')"
-                                class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="portal-button">
                             <x-heroicon-m-plus class="h-4 w-4"/>
                             Toevoegen
                         </button>
@@ -199,16 +199,16 @@
             </div>
 
             <!-- Members Card -->
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+            <div class="portal-card">
+                <div class="portal-card-head">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <x-heroicon-s-users class="h-5 w-5 text-gray-400 dark:text-gray-500"/>
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Leden</h3>
+                            <h3 class="portal-card-title">Leden</h3>
                         </div>
                         <button type="button"
                                 onclick="document.getElementById('add-member-modal').classList.remove('hidden')"
-                                class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="portal-button">
                             <x-heroicon-m-plus class="h-4 w-4"/>
                             Toevoegen
                         </button>
@@ -277,12 +277,12 @@
 
                         <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                             <button type="submit"
-                                    class="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 sm:ml-3 sm:w-auto">
+                                    class="portal-button w-full sm:ml-3 sm:w-auto">
                                 Toevoegen
                             </button>
                             <button type="button"
                                     onclick="document.getElementById('add-owner-modal').classList.add('hidden')"
-                                    class="mt-3 inline-flex w-full justify-center rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-white shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 sm:mt-0 sm:w-auto">
+                                    class="portal-button portal-button-secondary mt-3 w-full sm:mt-0 sm:w-auto">
                                 Annuleren
                             </button>
                         </div>
@@ -322,12 +322,12 @@
 
                         <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                             <button type="submit"
-                                    class="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 sm:ml-3 sm:w-auto">
+                                    class="portal-button w-full sm:ml-3 sm:w-auto">
                                 Toevoegen
                             </button>
                             <button type="button"
                                     onclick="document.getElementById('add-member-modal').classList.add('hidden')"
-                                    class="mt-3 inline-flex w-full justify-center rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-white shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 sm:mt-0 sm:w-auto">
+                                    class="portal-button portal-button-secondary mt-3 w-full sm:mt-0 sm:w-auto">
                                 Annuleren
                             </button>
                         </div>

@@ -2,11 +2,10 @@
 
 @section('title', 'Uiterlijk & logo')
 @section('header', 'Uiterlijk & logo')
+@section('lead', "Geef het portaal de kleur en het logo van je eigen server. Wijzigingen zijn direct zichtbaar voor iedereen.")
 
 @section('content')
     <div class="space-y-6">
-        <p class="text-sm text-gray-500 dark:text-gray-400">Geef het portaal de kleur en het logo van je eigen server. Wijzigingen zijn direct zichtbaar voor iedereen.</p>
-
         <form action="{{ route('portal.admin.branding.update') }}" method="POST" enctype="multipart/form-data"
               x-data="{
                   color: @js(old('accent_color', $branding->accent_color ?? \App\Models\BrandingSetting::DEFAULT_ACCENT)),
@@ -25,12 +24,12 @@
 
             <div class="space-y-6 lg:col-span-2">
                 <!-- Accent colour -->
-                <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
-                    <div class="border-b border-gray-200 px-4 py-5 sm:px-6 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Accentkleur</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Accentkleur</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De kleur van knoppen, links en markeringen. Lichtere en donkerdere tinten worden automatisch berekend.</p>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <label for="accent_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Kleur</label>
                         <div class="mt-1.5 flex items-center gap-3">
                             <input type="color" x-model="color" aria-label="Kies een kleur"
@@ -59,12 +58,12 @@
                 </div>
 
                 <!-- Colour of the dark surfaces -->
-                <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
-                    <div class="border-b border-gray-200 px-4 py-5 sm:px-6 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Kleur van donkere vlakken</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Kleur van donkere vlakken</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de welkomstbalk op het overzicht en van andere donkere vlakken. De tekst erop is licht, dus kies een donkere kleur.</p>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <label for="sidebar_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Vlakkleur</label>
                         <div class="mt-1.5 flex items-center gap-3">
                             <input type="color" x-model="sidebarColor" aria-label="Kies de kleur van donkere vlakken"
@@ -88,12 +87,12 @@
                 </div>
 
                 <!-- Logo -->
-                <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
-                    <div class="border-b border-gray-200 px-4 py-5 sm:px-6 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Logo</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Logo</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Wordt getoond op de Vunex-website, in het portaal, op de inlogpagina en als icoon in het browsertabblad.</p>
                     </div>
-                    <div class="space-y-5 px-4 py-5 sm:p-6">
+                    <div class="portal-card-body space-y-5">
                         <div class="flex items-center gap-4">
                             <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gray-50 ring-1 ring-inset ring-gray-200 dark:bg-gray-900 dark:ring-gray-700">
                                 <img x-show="logoPreview && !removeLogo" :src="logoPreview" alt="Huidig logo" class="h-12 w-12 object-contain">
@@ -130,15 +129,15 @@
             </div>
 
             <div class="space-y-6">
-                <div class="rounded-lg bg-white shadow-sm dark:bg-gray-800">
-                    <div class="space-y-3 px-4 py-5 sm:p-6">
-                        <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                <div class="portal-card">
+                    <div class="portal-card-body space-y-3">
+                        <button type="submit" class="portal-button w-full">
                             <x-heroicon-s-check class="mr-2 h-4 w-4" />
                             Opslaan
                         </button>
                         @if ($branding->exists && ($branding->accent_color || $branding->sidebar_color || $branding->logo_path))
                             <button type="submit" form="branding-reset"
-                                    class="inline-flex w-full items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-gray-300 dark:ring-gray-600 dark:hover:bg-gray-600">
+                                    class="portal-button portal-button-secondary w-full">
                                 <x-heroicon-s-arrow-uturn-left class="mr-2 h-4 w-4" />
                                 Standaard herstellen
                             </button>

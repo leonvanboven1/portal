@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\EnsureActivated;
 use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\EnsureMinecraftVerified;
 use App\Http\Middleware\ValidateApiKey;
@@ -37,7 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // check the portal mode per request (config is not loaded yet at this point)
         // and do nothing in single mode.
         $middleware->append([IdentifyTenant::class, EnsureTenantActive::class]);
-        $middleware->web(prepend: TenantDomainOnly::class);
+        $middleware->web(prepend: TenantDomainOnly::class, append: EnsureActivated::class);
         $middleware->api(prepend: TenantDomainOnly::class);
 
         $middleware->alias([

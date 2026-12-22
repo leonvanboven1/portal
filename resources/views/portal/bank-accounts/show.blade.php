@@ -1,25 +1,19 @@
 @extends('portal.layouts.app')
 
 @section('title', $account['name'])
-@section('header')
-    <div class="flex items-center gap-4">
-        <a href="{{ route('portal.bank-accounts.index') }}"
-           class="group flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="w-5 h-5"/>
-            Terug naar overzicht
-        </a>
-    </div>
+@section('back')
+    <a href="{{ route('portal.bank-accounts.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
 @endsection
 
 @section('content')
     <div class="space-y-6">
         <!-- Account Header Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div class="portal-card">
             <div class="p-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="min-w-0 space-y-1">
                         <div class="flex flex-wrap items-center gap-3">
-                            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $account['name'] }}</h1>
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $account['name'] }}</h2>
                             <div class="flex items-center gap-2">
                                 <span @class([
                                     'inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset',
@@ -29,14 +23,14 @@
                                     {{ $account['frozen'] ? 'Bevroren' : 'Actief' }}
                                 </span>
                                 <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-indigo-400/10 text-indigo-400 ring-indigo-400/20">
-                                    {{ $account['type'] }}
+                                    {{ \App\Support\BankLabels::account($account['type']) }}
                                 </span>
                             </div>
                         </div>
                         <p class="break-all text-sm text-gray-500 dark:text-gray-400 font-mono">{{ $account['uuid'] }}</p>
                     </div>
                     <div class="flex items-center gap-6">
-{{--                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">--}}
+{{--                        <button class="portal-button">--}}
 {{--                            <x-heroicon-s-arrow-path class="w-4 h-4 mr-2"/>--}}
 {{--                            Overmaken--}}
 {{--                        </button>--}}
@@ -54,16 +48,16 @@
         <!-- Account Details & Users Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Account Info Card -->
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+            <div class="portal-card">
                 <div class="p-6">
                     <div class="flex items-center gap-2 mb-4">
                         <x-heroicon-s-identification class="h-5 w-5 text-gray-400 dark:text-gray-500"/>
-                        <h2 class="text-base font-semibold text-gray-900 dark:text-white">Rekeninggegevens</h2>
+                        <h2 class="portal-card-title">Rekeninggegevens</h2>
                     </div>
                     <dl class="space-y-4 text-sm">
                         <div class="flex justify-between">
                             <dt class="text-gray-500 dark:text-gray-400">Type rekening</dt>
-                            <dd class="font-medium text-gray-900 dark:text-white">{{ $account['type'] }}</dd>
+                            <dd class="font-medium text-gray-900 dark:text-white">{{ \App\Support\BankLabels::account($account['type']) }}</dd>
                         </div>
                         <div class="flex justify-between">
                             <dt class="text-gray-500 dark:text-gray-400">Status</dt>
@@ -86,12 +80,12 @@
             </div>
 
             <!-- Users Card (spans 2 columns) -->
-            <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="portal-card lg:col-span-2">
+                <div class="portal-card-head">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <x-heroicon-s-users class="h-5 w-5 text-gray-400 dark:text-gray-500"/>
-                            <h2 class="text-base font-semibold text-gray-900 dark:text-white">Gebruikers</h2>
+                            <h2 class="portal-card-title">Gebruikers</h2>
                         </div>
                         {{-- Add User button commented out for future implementation
                         <button class="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
@@ -126,7 +120,7 @@
                                         {{ $user['owner'] ? 'Eigenaar' : 'Lid' }}
                                     </span>
                                     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20">
-                                        {{ $user['permission'] }}
+                                        {{ \App\Support\BankLabels::permission($user['permission']) }}
                                     </span>
                                 </div>
 {{--                                @unless($user['owner'])--}}
@@ -155,18 +149,18 @@
             <!-- Transfer Button -->
             <div class="flex justify-end">
                 <a href="{{ route('portal.bank-accounts.transactions.create', $account['uuid']) }}"
-                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                   class="portal-button">
                     <x-heroicon-s-arrow-path class="w-4 h-4 mr-2"/>
                     Geld overmaken
                 </a>
             </div>
 
             <!-- Transactions Section -->
-            <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+            <div class="portal-card">
+                <div class="portal-card-head">
                     <div class="flex items-center justify-between">
                         <div>
-                            <h2 class="text-base font-semibold text-gray-900 dark:text-white">Transacties</h2>
+                            <h2 class="portal-card-title">Transacties</h2>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                 Alleen transacties via het portaal worden hier weergegeven
                             </p>

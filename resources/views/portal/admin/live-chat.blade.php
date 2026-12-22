@@ -2,6 +2,7 @@
 
 @section('title', 'Livechat')
 @section('header', 'Livechat')
+@section('lead', "Beantwoord vragen van bezoekers op de website.")
 
 @section('content')
     <div
@@ -71,7 +72,7 @@
                     <form x-show="selected.status === 'open'" @submit.prevent="reply()" class="flex gap-2 border-t border-gray-200 p-3 dark:border-gray-700">
                         <label class="sr-only" for="staff-chat-message">Bericht aan bezoeker</label>
                         <input id="staff-chat-message" x-model="draft" maxlength="2000" required placeholder="Typ je antwoord..." class="min-w-0 flex-1 rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
-                        <button type="submit" :disabled="sending" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50">Verstuur</button>
+                        <button type="submit" :disabled="sending" class="portal-button">Verstuur</button>
                     </form>
                 </div>
             </template>

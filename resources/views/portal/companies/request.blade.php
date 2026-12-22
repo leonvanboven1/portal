@@ -1,31 +1,25 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Bedrijf Aanvragen')
-@section('header', 'Bedrijf Aanvragen')
+@section('title', 'Bedrijf aanvragen')
+@section('header', 'Bedrijf aanvragen')
+@section('back')
+    <a href="{{ route('portal.companies.register') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.companies.register') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         <!-- Company Type Info -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ $companyType->name }}</h3>
+                        <h3 class="portal-card-title">{{ $companyType->name }}</h3>
                         @if($companyType->description)
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $companyType->description }}</p>
                         @endif
                     </div>
                     <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">
-                        €{{ number_format($companyType->price, 2) }}
+                        € {{ number_format($companyType->price, 2, ',', '.') }}
                     </span>
                 </div>
             </div>
@@ -42,12 +36,12 @@
                 <!-- Left Column - Main Form -->
                 <div class="lg:col-span-2 space-y-6">
                     <!-- Company Name Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bedrijfsgegevens</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Bedrijfsgegevens</h3>
                         </div>
 
-                        <div class="px-4 py-5 sm:p-6 space-y-6">
+                        <div class="portal-card-body space-y-6">
                             <!-- Company Name with Live Check -->
                             <div>
                                 <label for="form_data_Bedrijfsnaam" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -172,11 +166,11 @@
                 <!-- Right Column -->
                 <div class="space-y-6">
                     <!-- Summary Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Samenvatting</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Samenvatting</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <dl class="space-y-4">
                                 <div>
                                     <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Type</dt>
@@ -184,7 +178,7 @@
                                 </div>
                                 <div>
                                     <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Kosten</dt>
-                                    <dd class="mt-1 text-sm text-gray-900 dark:text-white">€{{ number_format($companyType->price, 2) }}</dd>
+                                    <dd class="mt-1 text-sm text-gray-900 dark:text-white">€ {{ number_format($companyType->price, 2, ',', '.') }}</dd>
                                 </div>
                                 <div>
                                     <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Aanvrager</dt>
@@ -195,12 +189,12 @@
                     </div>
 
                     <!-- Bank Account Selection -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Betaling</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Betaling</h3>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecteer een bankrekening voor de betaling</p>
                         </div>
-                        <div class="px-4 py-5 sm:p-6 space-y-4">
+                        <div class="portal-card-body space-y-4">
                             <div>
                                 <label for="bank_account_uuid" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                                     Betaalrekening <span class="text-red-500">*</span>
@@ -248,12 +242,12 @@
                     </div>
 
                     <!-- Submit Button -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card">
+                        <div class="portal-card-body">
                             <button type="submit"
-                                    class="w-full inline-flex justify-center items-center rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                                    class="portal-button w-full">
                                 <x-heroicon-s-paper-airplane class="h-4 w-4 mr-2"/>
-                                Aanvraag Indienen
+                                Aanvraag indienen
                             </button>
                         </div>
                     </div>

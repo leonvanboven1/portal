@@ -2,6 +2,7 @@
 
 @section('title', 'Mijn plots')
 @section('header', 'Mijn plots')
+@section('lead', "De plots waarvan je eigenaar of lid bent. Eigen plots kun je hier verkopen of verhuren.")
 
 @section('content')
     @php
@@ -12,19 +13,7 @@
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <!-- Total Plots -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg">
-                            <x-heroicon-s-map class="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totale plots</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ count($plots) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="map" label="Totale plots">{{ count($plots) }}</x-portal.stat>
         </div>
 
         <!-- Plots Table -->
@@ -53,10 +42,10 @@
                       this.lastClickedIndex = null;
                   }
               }"
-              class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              class="portal-card">
+            <div class="portal-card-head flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Plots</h3>
+                    <h3 class="portal-card-title">Plots</h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                         Overzicht van al je plots{{ $bulk ? '. Selecteer plots waarvan je eigenaar bent om ze samen te verkopen of te verhuren.' : '' }}
                     </p>
@@ -66,7 +55,7 @@
                 </div>
                 @if($bulk)
                     <button type="submit" x-show="selected.length" x-cloak
-                            class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+                            class="portal-button">
                         <x-heroicon-m-squares-plus class="h-4 w-4"/>
                         <span x-text="selected.length + (selected.length === 1 ? ' plot' : ' plots') + ' op de markt zetten'"></span>
                     </button>
@@ -123,7 +112,7 @@
                                                 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20' => $plot['permission'] === 'OWNER',
                                                 'bg-gray-50 text-gray-700 ring-gray-600/20 dark:bg-gray-500/10 dark:text-gray-400 dark:ring-gray-500/20' => $plot['permission'] === 'MEMBER',
                                             ])>
-                                                {{ $plot['permission'] }}
+                                                {{ $plot['permission'] === 'OWNER' ? 'Eigenaar' : 'Lid' }}
                                             </span>
                                         </td>
                                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
@@ -131,7 +120,7 @@
                                         </td>
                                         <td class="whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-3">
                                             <a href="{{ route('portal.plots.show', $plot['name']) }}"
-                                               class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-600">
+                                               class="portal-button portal-button-secondary">
                                                 <x-heroicon-s-eye class="w-4 h-4"/>
                                                 Bekijken
                                             </a>

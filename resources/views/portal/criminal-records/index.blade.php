@@ -2,28 +2,17 @@
 
 @section('title', 'Mijn strafblad')
 @section('header', 'Mijn strafblad')
+@section('lead', "Wat de politie over je heeft vastgelegd. Alleen jij en agenten zien dit.")
 
 @section('content')
     <div class="space-y-6">
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <!-- Total Records -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-red-100 dark:bg-red-500/10 rounded-lg">
-                            <x-heroicon-s-document-text class="h-6 w-6 text-red-600 dark:text-red-400" />
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totale overtredingen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ count($records) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="document-text" label="Totale overtredingen">{{ count($records) }}</x-portal.stat>
 
             <!-- Status -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
+            <div class="portal-card overflow-hidden">
                 <div class="p-6">
                     <div class="flex items-center">
                         <div @class([
@@ -50,12 +39,12 @@
 
         @if(! empty($vogs['vogs']))
             <!-- VOG -->
-            <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Mijn VOG</h3>
+            <div class="portal-card">
+                <div class="portal-card-head">
+                    <h3 class="portal-card-title">Mijn VOG</h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Verklaringen omtrent gedrag die de politie je heeft gegeven</p>
                 </div>
-                <div class="px-4 py-5 sm:p-6 space-y-4">
+                <div class="portal-card-body space-y-4">
                     @foreach(array_slice($vogs['vogs'], 0, 5) as $vog)
                         @include('portal.criminal-records.partials.vog', ['vog' => $vog])
                     @endforeach
@@ -64,9 +53,9 @@
         @endif
 
         <!-- Records Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Overtredingen</h3>
+        <div class="portal-card">
+            <div class="portal-card-head">
+                <h3 class="portal-card-title">Overtredingen</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Overzicht van al je overtredingen</p>
             </div>
 

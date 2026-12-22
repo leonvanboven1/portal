@@ -1,66 +1,27 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Opheffings Aanvragen')
-@section('header', 'Opheffings Aanvragen')
+@section('title', 'Opheffingsaanvragen')
+@section('header', 'Opheffingsaanvragen')
+@section('lead', "Verzoeken van eigenaren om hun bedrijf op te heffen.")
 
 @section('content')
     <div class="space-y-6">
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <!-- Total Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-blue-100 dark:bg-blue-500/10 rounded-lg">
-                            <x-heroicon-s-archive-box-x-mark class="h-6 w-6 text-blue-600 dark:text-blue-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Aanvragen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $requests->total() }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="archive-box-x-mark" label="Totaal Aanvragen">{{ $requests->total() }}</x-portal.stat>
 
             <!-- Pending Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-yellow-100 dark:bg-yellow-500/10 rounded-lg">
-                            <x-heroicon-s-clock class="h-6 w-6 text-yellow-600 dark:text-yellow-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">In Behandeling</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">
-                                {{ $requests->where('status', 'pending')->count() }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="clock" label="In Behandeling">{{ $requests->where('status', 'pending')->count() }}</x-portal.stat>
 
             <!-- Handled Today -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-green-100 dark:bg-green-500/10 rounded-lg">
-                            <x-heroicon-s-check-circle class="h-6 w-6 text-green-600 dark:text-green-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Vandaag Verwerkt</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">
-                                {{ $requests->where('handled_at', '>=', now()->startOfDay())->count() }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="check-circle" label="Vandaag Verwerkt">{{ $requests->where('handled_at', '>=', now()->startOfDay())->count() }}</x-portal.stat>
         </div>
 
         <!-- Requests Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Opheffings Aanvragen</h3>
+        <div class="portal-card">
+            <div class="portal-card-head">
+                <h3 class="portal-card-title">Opheffingsaanvragen</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Overzicht van alle opheffings aanvragen</p>
             </div>
 

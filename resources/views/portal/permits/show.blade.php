@@ -1,28 +1,22 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Vergunning Aanvraag')
-@section('header', 'Vergunning Aanvraag')
+@section('title', 'Vergunningsaanvraag')
+@section('header', 'Vergunningsaanvraag')
+@section('back')
+    <a href="{{ route('portal.permits.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.permits.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- Left Column -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Request Details -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="portal-card">
+                    <div class="portal-card-head">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ $permitRequest->type->name }}</h3>
+                                <h3 class="portal-card-title">{{ $permitRequest->type->name }}</h3>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $permitRequest->type->description }}</p>
                             </div>
                             <span @class([
@@ -41,7 +35,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-6">
                             @foreach($permitRequest->type->form_fields as $field)
                                 <div>
@@ -76,11 +70,11 @@
 
                 @if($permitRequest->admin_notes)
                     <!-- Admin Notes -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Opmerkingen</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Opmerkingen</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <p class="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">{{ $permitRequest->admin_notes }}</p>
                         </div>
                     </div>
@@ -90,11 +84,11 @@
             <!-- Right Column -->
             <div class="space-y-6">
                 <!-- Status Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Status Informatie</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Statusinformatie</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="space-y-4">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Aangevraagd op</dt>
@@ -103,7 +97,7 @@
 
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Kosten</dt>
-                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€{{ number_format($permitRequest->type->price, 2) }}</dd>
+                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€ {{ number_format($permitRequest->type->price, 2, ',', '.') }}</dd>
                             </div>
 
                             @if($permitRequest->handler)
@@ -122,11 +116,11 @@
                 </div>
 
                 <!-- Help Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Hulp nodig?</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Hulp nodig?</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Heb je vragen over deze aanvraag? Neem dan contact op met een medewerker van de gemeente.
                         </p>

@@ -8,6 +8,7 @@
     <meta name="description" content="{{ $content->hero_text }}">
     <title>Vunex — {{ $content->hero_title }}</title>
     @include('site.partials.theme')
+    @include('site.partials.fonts')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site-page">

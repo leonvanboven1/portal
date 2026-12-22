@@ -1,56 +1,33 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Rollen Beheer')
-@section('header', 'Rollen Beheer')
+@section('title', 'Rollen')
+@section('header', 'Rollen')
+@section('lead', "Bepaal wie wat mag. Een speler kan meerdere rollen hebben.")
 
 @section('content')
     <div class="space-y-6">
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <!-- Total Roles -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-blue-100 dark:bg-blue-500/10 rounded-lg">
-                            <x-heroicon-s-key class="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Rollen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['total']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="key" label="Totaal Rollen">{{ number_format($stats['total']) }}</x-portal.stat>
 
             <!-- Admin Roles -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-red-100 dark:bg-red-500/10 rounded-lg">
-                            <x-heroicon-s-shield-check class="h-6 w-6 text-red-600 dark:text-red-400" />
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Admin Rollen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['admin_roles']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="shield-check" label="Admin Rollen">{{ number_format($stats['admin_roles']) }}</x-portal.stat>
         </div>
 
         <!-- Roles Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Rollen</h3>
+                        <h3 class="portal-card-title">Rollen</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Beheer alle rollen en hun permissies</p>
                     </div>
                     <div>
                         <a href="{{ route('portal.admin.roles.create') }}"
-                           class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                           class="portal-button">
                             <x-heroicon-s-plus class="h-4 w-4 mr-2" />
-                            Nieuwe Rol
+                            Nieuwe rol
                         </a>
                     </div>
                 </div>

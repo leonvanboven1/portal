@@ -1,24 +1,24 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Bankrekening Details')
-@section('header', 'Bankrekening Details')
+@section('title', 'Bankrekening')
+@section('header', 'Bankrekening')
 
 @section('content')
     <div class="space-y-6">
         <!-- Account Details -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bankrekening Informatie</h3>
+                        <h3 class="portal-card-title">Rekeninginformatie</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $account['name'] }}</p>
                     </div>
                     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium {{ $account['type'] === 'PRIVATE' ? 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20' : 'bg-green-50 text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20' }}">
-                        {{ $account['type'] }}
+                        {{ \App\Support\BankLabels::account($account['type']) }}
                     </span>
                 </div>
             </div>
-            <div class="px-4 py-5 sm:p-6">
+            <div class="portal-card-body">
                 <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                     <div>
                         <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">UUID</dt>
@@ -33,11 +33,11 @@
         </div>
 
         <!-- Users List -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Gebruikers</h3>
+                        <h3 class="portal-card-title">Gebruikers</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Gebruikers met toegang tot deze rekening</p>
                     </div>
                     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">
@@ -55,7 +55,7 @@
                             <div class="min-w-0 flex-auto">
                                 <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $user['uuid'] }}</p>
                                 <p class="mt-1 truncate text-xs text-gray-500 dark:text-gray-400">
-                                    {{ $user['permission'] }}
+                                    {{ \App\Support\BankLabels::permission($user['permission']) }}
                                 </p>
                             </div>
                         </div>

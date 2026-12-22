@@ -1,79 +1,32 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Vergunning Aanvragen Beheren')
-@section('header', 'Vergunning Aanvragen Beheren')
+@section('title', 'Vergunningsaanvragen')
+@section('header', 'Vergunningsaanvragen')
+@section('lead', "Aanvragen van spelers die op een beslissing wachten.")
 
 @section('content')
     <div class="space-y-6">
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-4">
             <!-- Total Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-blue-100 dark:bg-blue-500/10 rounded-lg">
-                            <x-heroicon-s-inbox-stack class="h-6 w-6 text-blue-600 dark:text-blue-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Aanvragen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['total']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="inbox-stack" label="Totaal Aanvragen">{{ number_format($stats['total']) }}</x-portal.stat>
 
             <!-- Pending Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-yellow-100 dark:bg-yellow-500/10 rounded-lg">
-                            <x-heroicon-s-clock class="h-6 w-6 text-yellow-600 dark:text-yellow-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">In Behandeling</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['pending']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="clock" label="In Behandeling">{{ number_format($stats['pending']) }}</x-portal.stat>
 
             <!-- Approved Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-green-100 dark:bg-green-500/10 rounded-lg">
-                            <x-heroicon-s-check-circle class="h-6 w-6 text-green-600 dark:text-green-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Goedgekeurd</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['approved']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="check-circle" label="Goedgekeurd">{{ number_format($stats['approved']) }}</x-portal.stat>
 
             <!-- Denied Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-red-100 dark:bg-red-500/10 rounded-lg">
-                            <x-heroicon-s-x-circle class="h-6 w-6 text-red-600 dark:text-red-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Afgewezen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($stats['denied']) }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="x-circle" label="Afgewezen">{{ number_format($stats['denied']) }}</x-portal.stat>
         </div>
 
         <!-- Requests Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Vergunning Aanvragen</h3>
+                        <h3 class="portal-card-title">Vergunning aanvragen</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Beheer alle ingediende vergunning aanvragen</p>
                     </div>
                 </div>

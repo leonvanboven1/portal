@@ -39,7 +39,12 @@ use App\Http\Controllers\Portal\Admin\LiveChatController;
 use App\Http\Controllers\Auth\AdminClaimController;
 use App\Http\Controllers\Demo\DemoLoginController;
 use App\Http\Controllers\SiteChatController;
+use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\SiteController;
+
+// A new self-hosted portal asks for its key here first (see App\Services\Activation).
+Route::get('/activeren', [ActivationController::class, 'show'])->name('activation.show');
+Route::post('/activeren', [ActivationController::class, 'store'])->middleware('throttle:10,1')->name('activation.store');
 
 Route::get('branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');
 Route::get('/', [SiteController::class, 'index'])->name('site.home');
@@ -183,6 +188,7 @@ Route::middleware('auth')->group(function () {
 
                 Route::middleware('can:manage-settings')->group(function () {
                     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+                    Route::post('settings/plugin-check', [SettingsController::class, 'checkPlugin'])->middleware('throttle:10,1')->name('settings.plugin-check');
                     Route::put('settings/features', [SettingsController::class, 'updateFeatures'])->name('settings.update-features');
                     Route::put('settings/site-content', [SettingsController::class, 'updateSiteContent'])->name('settings.update-site-content');
                     Route::put('settings/site-chat', [SettingsController::class, 'updateSiteChatSettings'])->name('settings.update-site-chat');

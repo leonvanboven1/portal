@@ -1,19 +1,13 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Vergunning Type Bewerken')
-@section('header', 'Vergunning Type Bewerken')
+@section('title', 'Vergunningstype bewerken')
+@section('header', 'Vergunningstype bewerken')
+@section('back')
+    <a href="{{ route('portal.admin.permits.types.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6" x-data="formBuilder">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.admin.permits.types.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         @if($errors->any())
             <div class="rounded-md bg-red-50 p-4 dark:bg-red-500/10">
                 <div class="flex">
@@ -44,16 +38,16 @@
                 <!-- Left Column - Main Info -->
                 <div class="lg:col-span-2 space-y-6">
                     <!-- Basic Info Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="portal-card">
+                        <div class="portal-card-head">
                             <div class="flex items-center justify-between">
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Basis Informatie</h3>
+                                <h3 class="portal-card-title">Basisinformatie</h3>
                                 <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">
                                     ID: {{ $permitType->id }}
                                 </span>
                             </div>
                         </div>
-                        <div class="px-4 py-5 sm:p-6 space-y-6">
+                        <div class="portal-card-body space-y-6">
                             <!-- Name -->
                             <div>
                                 <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -105,7 +99,7 @@
                             </div>
 
                             <!-- Status Toggle -->
-                            <div x-data="{ enabled: {{ json_encode(old('is_active', $permitType->is_active)) === true ? 'true' : 'false' }}">
+                            <div x-data="{ enabled: {{ filter_var(old('is_active', $permitType->is_active), FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }} }">
                                 <div class="flex items-center justify-between">
                                     <div class="flex-grow flex flex-col">
                                         <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Status</span>
@@ -114,26 +108,26 @@
                                         </span>
                                     </div>
                                     <button type="button"
-                                            x-on:click="enabled = enabled === 'true' ? 'false' : 'true'"
-                                            :class="enabled === 'true' ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'"
+                                            x-on:click="enabled = !enabled"
+                                            :class="enabled ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'"
                                             class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
                                             role="switch">
                                         <span
-                                            :class="enabled === 'true' ? 'translate-x-5' : 'translate-x-0'"
+                                            :class="enabled ? 'translate-x-5' : 'translate-x-0'"
                                             class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out">
                                             <span
-                                                :class="enabled === 'true' ? 'opacity-0 duration-100 ease-out' : 'opacity-100 duration-200 ease-in'"
+                                                :class="enabled ? 'opacity-0 duration-100 ease-out' : 'opacity-100 duration-200 ease-in'"
                                                 class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity">
                                                 <x-heroicon-s-x-mark class="h-3 w-3 text-gray-400"/>
                                             </span>
                                             <span
-                                                :class="enabled === 'true' ? 'opacity-100 duration-200 ease-in' : 'opacity-0 duration-100 ease-out'"
+                                                :class="enabled ? 'opacity-100 duration-200 ease-in' : 'opacity-0 duration-100 ease-out'"
                                                 class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity">
                                                 <x-heroicon-s-check class="h-3 w-3 text-indigo-600"/>
                                             </span>
                                         </span>
                                     </button>
-                                    <input type="hidden" name="is_active" :value="enabled">
+                                    <input type="hidden" name="is_active" :value="enabled ? '1' : '0'">
                                 </div>
                                 @error('is_active')
                                     <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
@@ -143,24 +137,24 @@
                     </div>
 
                     <!-- Form Builder Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="portal-card">
+                        <div class="portal-card-head">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Formulier Velden</h3>
+                                    <h3 class="portal-card-title">Formuliervelden</h3>
                                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                         Voeg velden toe die ingevuld moeten worden bij het aanvragen
                                     </p>
                                 </div>
                                 <button type="button" @click="addField"
-                                        class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                        class="portal-button">
                                     <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                                    Veld Toevoegen
+                                    Veld toevoegen
                                 </button>
                             </div>
                         </div>
 
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="space-y-4">
                                 <template x-for="(field, index) in fields" :key="index">
                                     <div class="relative p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
@@ -219,7 +213,7 @@
                                                 <button type="button" @click="addOption(index)"
                                                         class="inline-flex items-center text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300">
                                                     <x-heroicon-s-plus class="h-4 w-4 mr-1"/>
-                                                    Optie Toevoegen
+                                                    Optie toevoegen
                                                 </button>
                                             </div>
 
@@ -262,9 +256,9 @@
                                     </p>
                                     <div class="mt-6">
                                         <button type="button" @click="addField"
-                                                class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                                class="portal-button">
                                             <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                                            Veld Toevoegen
+                                            Veld toevoegen
                                         </button>
                                     </div>
                                 </div>
@@ -279,14 +273,14 @@
                 <!-- Right Column -->
                 <div class="space-y-6">
                     <!-- Authorized Roles Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Toegestane Rollen</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Toegestane rollen</h3>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                 Selecteer welke rollen deze vergunningen mogen beheren
                             </p>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="space-y-4">
                                 @foreach($roles as $role)
                                     <div class="relative flex items-start">
@@ -317,62 +311,33 @@
                     <!-- Save and Delete Buttons -->
                     <div class="space-y-4">
                         <!-- Save Button -->
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                            <div class="px-4 py-5 sm:p-6">
-                                <form action="{{ route('portal.admin.permits.types.update', $permitType) }}" method="POST">
-                                    @csrf
-                                    @method('PUT')
-                                    <!-- Hidden fields to preserve form data -->
-                                    <input type="hidden" name="name" value="{{ old('name', $permitType->name) }}">
-                                    <input type="hidden" name="description" value="{{ old('description', $permitType->description) }}">
-                                    <input type="hidden" name="price" value="{{ old('price', $permitType->price) }}">
-                                    <input type="hidden" name="is_active" :value="enabled">
-                                    <template x-for="(field, index) in fields" :key="index">
-                                        <div>
-                                            <input type="hidden" :name="`form_fields[${index}][label]`" :value="field.label">
-                                            <input type="hidden" :name="`form_fields[${index}][type]`" :value="field.type">
-                                            <input type="hidden" :name="`form_fields[${index}][required]`" :value="field.required ? 1 : 0">
-                                            <template x-if="field.type === 'select'">
-                                                <template x-for="(option, optionIndex) in field.options" :key="optionIndex">
-                                                    <input type="hidden" :name="`form_fields[${index}][options][]`" :value="option">
-                                                </template>
-                                            </template>
-                                        </div>
-                                    </template>
-                                    @foreach($roles as $role)
-                                        @if(in_array($role->id, old('authorized_roles', $permitType->authorized_roles ?? [])))
-                                            <input type="hidden" name="authorized_roles[]" value="{{ $role->id }}">
-                                        @endif
-                                    @endforeach
-                                    
-                                    <button type="submit"
-                                            class="w-full inline-flex justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
-                                        <x-heroicon-s-check class="h-4 w-4 mr-2"/>
-                                        Wijzigingen Opslaan
-                                    </button>
-                                </form>
+                        <div class="portal-card">
+                            <div class="portal-card-body">
+                                <button type="submit" class="portal-button w-full">
+                                    <x-heroicon-s-check class="h-4 w-4"/>
+                                    Wijzigingen opslaan
+                                </button>
                             </div>
                         </div>
 
                         <!-- Delete Button -->
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                            <div class="px-4 py-5 sm:p-6">
-                                <form action="{{ route('portal.admin.permits.types.destroy', $permitType) }}" 
-                                      method="POST" 
-                                      onsubmit="return confirm('Weet je zeker dat je dit vergunning type wilt verwijderen?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="w-full inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 dark:bg-red-500 dark:hover:bg-red-400">
-                                        <x-heroicon-s-trash class="h-4 w-4 mr-2"/>
-                                        Verwijderen
-                                    </button>
-                                </form>
+                        <div class="portal-card">
+                            <div class="portal-card-body">
+                                <button type="submit" form="delete-form" class="portal-button portal-button-danger w-full">
+                                    <x-heroicon-s-trash class="h-4 w-4"/>
+                                    Verwijderen
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </form>
+
+        <form id="delete-form" action="{{ route('portal.admin.permits.types.destroy', $permitType) }}" method="POST" class="hidden"
+              onsubmit="return confirm('Weet je zeker dat je dit vergunningstype wilt verwijderen?');">
+            @csrf
+            @method('DELETE')
         </form>
     </div>
 

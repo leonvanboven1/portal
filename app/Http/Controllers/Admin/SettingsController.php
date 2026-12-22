@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Console\Commands\PortalCheck;
 use App\Http\Controllers\Controller;
 use App\Models\PortalFeature;
 use App\Models\PermitSetting;
@@ -11,6 +12,7 @@ use App\Models\SiteContent;
 use App\Models\SiteChatSetting;
 use App\Models\SiteRule;
 use App\Models\SiteRuleCategory;
+use App\Services\Plugin\PluginConnectionCheck;
 use App\Support\Features;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -32,6 +34,20 @@ class SettingsController extends Controller
             'siteChatSettings' => SiteChatSetting::current(),
             'siteRuleCategories' => SiteRuleCategory::with('rules')->orderBy('sort_order')->orderBy('id')->get(),
         ]);
+    }
+
+    public function checkPlugin(PluginConnectionCheck $check)
+    {
+        $url = (string) config('plugin.api.url');
+        $key = (string) config('plugin.api.key');
+
+        if ($url === '' || $key === '') {
+            return back()->with('error', 'Er is nog geen adres of api-key van de plugin ingesteld.');
+        }
+
+        $result = $check->check($url, $key);
+
+        return back()->with($result['reachable'] && $result['auth_ok'] ? 'success' : 'error', PortalCheck::message($url, $result));
     }
 
     public function updateSiteContent(Request $request)

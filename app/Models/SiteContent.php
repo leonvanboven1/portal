@@ -29,7 +29,7 @@ class SiteContent extends Model
 
     public static function current(): self
     {
-        return self::firstOrCreate(['id' => 1], [
+        return self::query()->oldest('id')->first() ?? self::create([
             'hero_title' => 'Jouw verhaal begint hier.',
             'hero_text' => 'Ontdek de stad, bouw aan je toekomst en beleef samen een wereld vol mogelijkheden.',
             'about_title' => 'Meer dan een Minecraft-server.',

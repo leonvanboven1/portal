@@ -2,21 +2,22 @@
 
 @section('title', 'Vergunningen')
 @section('header', 'Vergunningen')
+@section('lead', "Vraag een vergunning aan en volg wat er met je aanvraag gebeurt.")
 
 @section('content')
     <div class="space-y-8">
         <!-- Available Permits -->
         <div class="space-y-4">
-            <h2 class="text-lg font-medium text-gray-900 dark:text-white">Beschikbare Vergunningen</h2>
+            <h2 class="text-lg font-medium text-gray-900 dark:text-white">Beschikbare vergunningen</h2>
             
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse($permitTypes as $type)
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden hover:ring-2 hover:ring-indigo-500 dark:hover:ring-indigo-400 transition-all duration-150">
+                    <div class="portal-card overflow-hidden hover:ring-2 hover:ring-indigo-500 dark:hover:ring-indigo-400 transition-all duration-150">
                         <div class="p-6">
                             <div class="flex items-center justify-between">
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ $type->name }}</h3>
+                                <h3 class="portal-card-title">{{ $type->name }}</h3>
                                 <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-600/20 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20">
-                                    €{{ number_format($type->price, 2) }}
+                                    € {{ number_format($type->price, 2, ',', '.') }}
                                 </span>
                             </div>
                             
@@ -41,7 +42,7 @@
 
                             <div class="mt-6">
                                 <a href="{{ route('portal.permits.request', $type) }}"
-                                   class="block w-full rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                   class="portal-button w-full">
                                     Aanvragen
                                 </a>
                             </div>
@@ -63,9 +64,9 @@
 
         <!-- User's Permit Requests -->
         <div class="space-y-4">
-            <h2 class="text-lg font-medium text-gray-900 dark:text-white">Mijn Aanvragen</h2>
+            <h2 class="text-lg font-medium text-gray-900 dark:text-white">Mijn aanvragen</h2>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden">
+            <div class="portal-card overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                         <thead>

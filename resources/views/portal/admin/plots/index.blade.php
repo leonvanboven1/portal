@@ -1,24 +1,20 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Plots Beheer')
-@section('header', 'Plots Beheer')
+@section('title', 'Plots beheren')
+@section('header', 'Plots beheren')
+@section('lead', "Alle plots op de server. Beheer eigenaren of zet plots op de markt.")
+
+@section('actions')
+    <dl class="portal-hero-facts">
+        <div><dt>Totaal</dt><dd>{{ number_format(count($plots)) }}</dd></div>
+        <div><dt>Te koop</dt><dd>{{ $listedPlotNames->count() }}</dd></div>
+        <div><dt>Te huur</dt><dd>{{ $rentalPlotNames->count() }}</dd></div>
+    </dl>
+@endsection
 
 @section('content')
     @php($allNames = collect($plots)->pluck('name')->values())
     <div class="space-y-6">
-        <section class="omt-plot-admin-hero">
-            <div class="omt-plot-admin-copy">
-                <p class="omt-eyebrow">BEHEER / VASTGOED</p>
-                <h2>Alle plots</h2>
-                <p>Beheer kavels en selecteer eenvoudig meerdere plots voor de makelaar.</p>
-            </div>
-            <dl class="omt-plot-admin-metrics">
-                <div><dt>TOTAAL</dt><dd>{{ number_format(count($plots)) }}</dd></div>
-                <div><dt>TE KOOP</dt><dd>{{ $listedPlotNames->count() }}</dd></div>
-                <div><dt>TE HUUR</dt><dd>{{ $rentalPlotNames->count() }}</dd></div>
-            </dl>
-        </section>
-
         <!-- Plots Table -->
         <form method="GET" action="{{ route('portal.admin.plots.bulk.create') }}" x-data="{
                   selected: [],
@@ -45,10 +41,10 @@
                       this.lastClickedIndex = null;
                   }
               }"
-              class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              class="portal-card">
+            <div class="portal-card-head flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Plots</h3>
+                    <h3 class="portal-card-title">Plots</h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                         Overzicht van alle plots{{ $brokerEnabled ? '. Selecteer plots om ze samen namens '.config('app.name').' te verkopen of te verhuren.' : '' }}
                     </p>
@@ -58,7 +54,7 @@
                 </div>
                 @if($brokerEnabled)
                     <button type="submit" x-show="selected.length" x-cloak
-                            class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+                            class="portal-button">
                         <x-heroicon-m-squares-plus class="h-4 w-4"/>
                         <span x-text="selected.length + (selected.length === 1 ? ' plot' : ' plots') + ' op de markt zetten'"></span>
                     </button>

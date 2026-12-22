@@ -2,26 +2,20 @@
 
 @section('title', $company->name)
 @section('header', $company->name)
+@section('back')
+    <a href="{{ route('portal.companies.registry') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar bedrijvenregister</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.companies.registry') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar bedrijvenregister
-            </a>
-        </div>
-
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- Left Column -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Basic Info Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="portal-card">
+                    <div class="portal-card-head">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bedrijfsinformatie</h3>
+                            <h3 class="portal-card-title">Bedrijfsinformatie</h3>
                             <span @class([
                                 'inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset',
                                 'bg-green-50 text-green-700 ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20' => $company->is_active,
@@ -31,7 +25,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Bedrijfsnaam</dt>
@@ -65,11 +59,11 @@
 
                 <!-- Company Data -->
                 @if(is_array($company->data) && count($company->data) > 0)
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Extra Gegevens</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Extra gegevens</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <dl class="grid grid-cols-1 gap-x-4 gap-y-6">
                                 @foreach($company->data as $label => $value)
                                     <div>
@@ -98,11 +92,11 @@
             <!-- Right Column -->
             <div class="space-y-6">
                 <!-- Timeline -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Tijdlijn</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Tijdlijn</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <div class="flow-root">
                             <ul role="list" class="-mb-8">
                                 @php

@@ -1,7 +1,8 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Mijn Bedrijven')
-@section('header', 'Mijn Bedrijven')
+@section('title', 'Mijn bedrijven')
+@section('header', 'Mijn bedrijven')
+@section('lead', "Je ondernemingen en lopende aanvragen bij de Kamer van Koophandel.")
 
 @section('content')
     <div class="space-y-6">
@@ -53,66 +54,26 @@
         <!-- Stats Overview -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <!-- Active Companies -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-green-100 dark:bg-green-500/10 rounded-lg">
-                            <x-heroicon-s-building-office class="h-6 w-6 text-green-600 dark:text-green-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Actieve Bedrijven</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">
-                                {{ $companies->where('is_active', true)->count() }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="building-office" label="Actieve Bedrijven">{{ $companies->where('is_active', true)->count() }}</x-portal.stat>
 
             <!-- Pending Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-yellow-100 dark:bg-yellow-500/10 rounded-lg">
-                            <x-heroicon-s-clock class="h-6 w-6 text-yellow-600 dark:text-yellow-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">In Behandeling</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">
-                                {{ $requests->where('status', 'pending')->count() }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="clock" label="In Behandeling">{{ $requests->where('status', 'pending')->count() }}</x-portal.stat>
 
             <!-- Total Requests -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 p-3 bg-blue-100 dark:bg-blue-500/10 rounded-lg">
-                            <x-heroicon-s-document-text class="h-6 w-6 text-blue-600 dark:text-blue-400"/>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Totaal Aanvragen</h3>
-                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $requests->count() }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <x-portal.stat icon="document-text" label="Totaal Aanvragen">{{ $requests->count() }}</x-portal.stat>
         </div>
 
         <!-- Companies Section -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+        <div class="portal-card">
+            <div class="portal-card-head">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Mijn Bedrijven</h3>
+                        <h3 class="portal-card-title">Mijn bedrijven</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Overzicht van al je bedrijven</p>
                     </div>
                           @if ($canCreateCompany)
                           <a href="{{ route('portal.companies.register') }}"
-                       class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                       class="portal-button">
                         <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
                         Nieuw Bedrijf
                     </a>
@@ -202,7 +163,7 @@
                                                 @if ($canCreateCompany)
                                                 <div class="mt-6">
                                                     <a href="{{ route('portal.companies.register') }}"
-                                                       class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                                       class="portal-button">
                                                         <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
                                                         Nieuw Bedrijf
                                                     </a>
@@ -222,9 +183,9 @@
         </div>
 
         <!-- Requests Section -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Aanvragen</h3>
+        <div class="portal-card">
+            <div class="portal-card-head">
+                <h3 class="portal-card-title">Aanvragen</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Overzicht van je bedrijfs aanvragen</p>
             </div>
 

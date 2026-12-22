@@ -1,14 +1,14 @@
 {{-- Permissions grouped by Spelers/Beheer; $role is null on create. --}}
 @php($checked = old('permissions', $role?->permissions->pluck('id')->all() ?? []))
 
-<div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Permissies</h3>
+<div class="portal-card">
+    <div class="portal-card-head">
+        <h3 class="portal-card-title">Permissies</h3>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Een permissie werkt alleen als de bijbehorende feature aanstaat bij Instellingen.</p>
     </div>
     <div class="divide-y divide-gray-200 dark:divide-gray-700">
         @foreach(\App\Support\Permissions::GROUPS as $group => $label)
-            <div class="px-4 py-5 sm:p-6">
+            <div class="portal-card-body">
                 <h4 class="text-sm font-semibold text-gray-900 dark:text-white">{{ $label }}</h4>
                 <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($permissions->get($group, []) as $permission)

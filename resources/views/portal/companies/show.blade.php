@@ -2,27 +2,21 @@
 
 @section('title', $company->name)
 @section('header', $company->name)
+@section('back')
+    <a href="{{ route('portal.companies.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.companies.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- Left Column - Company Details -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Company Info -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="portal-card">
+                    <div class="portal-card-head">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bedrijfsgegevens</h3>
+                                <h3 class="portal-card-title">Bedrijfsgegevens</h3>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                     Opgericht op {{ $company->created_at->format('d-m-Y') }}
                                 </p>
@@ -41,7 +35,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Type</dt>
@@ -63,11 +57,11 @@
 
                 <!-- Company Data -->
                 @if(is_array($company->data) && count($company->data) > 0)
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Bedrijfsgegevens</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Bedrijfsgegevens</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <dl class="grid grid-cols-1 gap-x-4 gap-y-6">
                                 @foreach($company->data as $label => $value)
                                     <div>
@@ -97,29 +91,29 @@
             <div class="space-y-6">
                 <!-- Actions Card -->
                 @if($company->is_active && !$company->hasPendingDissolution())
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Acties</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Acties</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <form action="{{ route('portal.companies.dissolve', $company) }}" 
                                   method="POST" 
                                   onsubmit="return confirm('Weet je zeker dat je dit bedrijf wilt opheffen? Dit kan niet ongedaan worden gemaakt.');">
                                 @csrf
                                 <button type="submit"
-                                        class="w-full inline-flex justify-center items-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 dark:bg-red-500 dark:hover:bg-red-400">
+                                        class="portal-button portal-button-danger w-full">
                                     <x-heroicon-s-archive-box-x-mark class="h-4 w-4 mr-2"/>
-                                    Bedrijf Opheffen
+                                    Bedrijf opheffen
                                 </button>
                             </form>
                         </div>
                     </div>
                 @elseif($company->hasPendingDissolution())
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Opheffing Status</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Status opheffing</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="flex items-center gap-x-3">
                                 <div class="flex-shrink-0">
                                     <span class="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-500/10">
@@ -136,11 +130,11 @@
                 @endif
 
                 <!-- Help Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Hulp nodig?</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Hulp nodig?</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Heb je vragen over je bedrijf? Neem dan contact op met een medewerker van de gemeente.
                         </p>

@@ -2,45 +2,43 @@
 
 @section('title', 'Opleidingen')
 @section('header', 'Opleidingen')
+@section('lead', "Volg je route in jouw tempo. Elke afgeronde opleiding brengt nieuwe mogelijkheden.")
+
+@php
+    $completedCount = $roadmap->where('state', 'completed')->count();
+    $activeCount = $roadmap->count();
+    $percent = $activeCount ? (int) round($completedCount / $activeCount * 100) : 0;
+    $pendingCourses = $roadmap->keyBy(fn ($item) => $item['course']->id)->all();
+    $courseLevels = [];
+    for ($pass = 0; $pass < $roadmap->count() && $pendingCourses; $pass++) {
+        foreach ($pendingCourses as $courseId => $item) {
+            $prerequisiteIds = $item['course']->prerequisites->pluck('id');
+            if (! $prerequisiteIds->every(fn ($id) => array_key_exists($id, $courseLevels))) {
+                continue;
+            }
+
+            $courseLevels[$courseId] = $prerequisiteIds->isEmpty()
+                ? 0
+                : max($prerequisiteIds->map(fn ($id) => $courseLevels[$id])->all()) + 1;
+            unset($pendingCourses[$courseId]);
+        }
+    }
+    foreach (array_keys($pendingCourses) as $courseId) {
+        $courseLevels[$courseId] = 0;
+    }
+    $mindmapLevels = $roadmap->groupBy(fn ($item) => $courseLevels[$item['course']->id] ?? 0)->sortKeys();
+@endphp
+
+@section('actions')
+    <div class="portal-hero-progress" aria-label="{{ $completedCount }} van {{ $activeCount }} opleidingen afgerond">
+        <strong>{{ $percent }}%</strong>
+        <div class="portal-progress" aria-hidden="true"><span style="width: {{ $percent }}%"></span></div>
+        <span>{{ $completedCount }} / {{ $activeCount }} afgerond</span>
+    </div>
+@endsection
 
 @section('content')
-    @php
-        $completedCount = $roadmap->where('state', 'completed')->count();
-        $activeCount = $roadmap->count();
-        $percent = $activeCount ? (int) round($completedCount / $activeCount * 100) : 0;
-        $pendingCourses = $roadmap->keyBy(fn ($item) => $item['course']->id)->all();
-        $courseLevels = [];
-        for ($pass = 0; $pass < $roadmap->count() && $pendingCourses; $pass++) {
-            foreach ($pendingCourses as $courseId => $item) {
-                $prerequisiteIds = $item['course']->prerequisites->pluck('id');
-                if (! $prerequisiteIds->every(fn ($id) => array_key_exists($id, $courseLevels))) {
-                    continue;
-                }
-
-                $courseLevels[$courseId] = $prerequisiteIds->isEmpty()
-                    ? 0
-                    : max($prerequisiteIds->map(fn ($id) => $courseLevels[$id])->all()) + 1;
-                unset($pendingCourses[$courseId]);
-            }
-        }
-        foreach (array_keys($pendingCourses) as $courseId) {
-            $courseLevels[$courseId] = 0;
-        }
-        $mindmapLevels = $roadmap->groupBy(fn ($item) => $courseLevels[$item['course']->id] ?? 0)->sortKeys();
-    @endphp
     <div class="space-y-6">
-        <section class="omt-learning-hero">
-            <div class="omt-learning-hero-copy">
-                <p class="omt-eyebrow">JOUW VOLGENDE STAP</p>
-                <h2>Van ambitie naar beroep.</h2>
-                <p>Volg de route in jouw tempo. Elke afgeronde opleiding brengt nieuwe mogelijkheden.</p>
-            </div>
-            <div class="omt-learning-progress" aria-label="{{ $completedCount }} van {{ $activeCount }} opleidingen afgerond">
-                <div class="omt-progress-ring" style="--progress: {{ $percent }}%"><span>{{ $percent }}<small>%</small></span></div>
-                <p>{{ $completedCount }} / {{ $activeCount }} afgerond</p>
-            </div>
-        </section>
-
         @if ($companyAccessIssue)
             <div class="omt-learning-notice">
                 <x-heroicon-o-building-office class="h-5 w-5" />
@@ -121,7 +119,9 @@
                                             <span><x-heroicon-o-banknotes class="h-4 w-4" />{{ $course->price > 0 ? '€ '.number_format($course->price, 2, ',', '.') : 'Gratis' }}</span>
                                             @if ($course->qualifies_for_company)<span class="omt-learning-qualification">Bedrijf aanvragen</span>@endif
                                         </div>
-                                        @if ($course->prerequisites->isNotEmpty())
+                                        @if ($item['state'] === 'locked')
+                                            <p class="omt-learning-prerequisites">Eerst afronden: {{ $item['missing']->pluck('title')->join(', ') }}</p>
+                                        @elseif ($course->prerequisites->isNotEmpty())
                                             <p class="omt-learning-prerequisites">Vereist: {{ $course->prerequisites->pluck('title')->join(', ') }}</p>
                                         @endif
                                         @if ($item['state'] === 'in_progress')

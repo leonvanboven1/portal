@@ -1,19 +1,13 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Vergunning Aanvragen')
-@section('header', 'Vergunning Aanvragen')
+@section('title', 'Vergunning aanvragen')
+@section('header', 'Vergunning aanvragen')
+@section('back')
+    <a href="{{ route('portal.permits.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.permits.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         @if($errors->any())
             <div class="rounded-md bg-red-50 p-4 dark:bg-red-500/10">
                 <div class="flex">
@@ -43,12 +37,12 @@
                     @csrf
 
                     <!-- Form Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ $permitType->name }}</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">{{ $permitType->name }}</h3>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $permitType->description }}</p>
                         </div>
-                        <div class="px-4 py-5 sm:p-6 space-y-6">
+                        <div class="portal-card-body space-y-6">
                             @foreach($permitType->form_fields as $field)
                                 <div>
                                     <label for="form_data_{{ $loop->index }}"
@@ -120,12 +114,12 @@
                     </div>
 
                     <!-- Bank Account Selection -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg mt-6">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Betaling</h3>
+                    <div class="portal-card mt-6">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Betaling</h3>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecteer een bankrekening voor de betaling</p>
                         </div>
-                        <div class="px-4 py-5 sm:p-6 space-y-4">
+                        <div class="portal-card-body space-y-4">
                             <div>
                                 <label for="bank_account_uuid" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                                     Betaalrekening <span class="text-red-500">*</span>
@@ -175,11 +169,11 @@
                     <!-- Submit Button -->
                     <div class="flex justify-end gap-4">
                         <a href="{{ route('portal.permits.index') }}"
-                           class="inline-flex justify-center rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-gray-300 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600">
+                           class="portal-button portal-button-secondary">
                             Annuleren
                         </a>
                         <button type="submit"
-                                class="inline-flex justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                class="portal-button">
                             <x-heroicon-s-check class="h-4 w-4 mr-2"/>
                             Aanvragen
                         </button>
@@ -190,15 +184,15 @@
             <!-- Right Column -->
             <div class="space-y-6">
                 <!-- Info Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Informatie</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Informatie</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="space-y-4">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Kosten</dt>
-                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€{{ number_format($permitType->price, 2) }}</dd>
+                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€ {{ number_format($permitType->price, 2, ',', '.') }}</dd>
                             </div>
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Verwerkingstijd</dt>
@@ -217,11 +211,11 @@
                 </div>
 
                 <!-- Help Card -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Hulp nodig?</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Hulp nodig?</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Heb je vragen over deze vergunning of het aanvraagproces? Neem dan contact op met een medewerker van de gemeente.
                         </p>

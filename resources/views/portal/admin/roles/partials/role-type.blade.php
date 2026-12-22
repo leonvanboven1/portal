@@ -9,7 +9,7 @@
                        class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800">
             </div>
             <div class="ml-3">
-                <label for="is_admin" class="text-sm font-medium text-gray-700 dark:text-gray-300">Admin Rol</label>
+                <label for="is_admin" class="text-sm font-medium text-gray-700 dark:text-gray-300">Adminrol</label>
                 <p class="text-sm text-gray-500 dark:text-gray-400">Mag alles in elke feature die aanstaat, los van de permissies hieronder.</p>
             </div>
         </div>

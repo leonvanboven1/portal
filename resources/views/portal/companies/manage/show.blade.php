@@ -1,28 +1,22 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Bedrijfs Aanvraag')
-@section('header', 'Bedrijfs Aanvraag')
+@section('title', 'Bedrijfsaanvraag')
+@section('header', 'Bedrijfsaanvraag')
+@section('back')
+    <a href="{{ route('portal.companies.manage.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.companies.manage.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- Left Column - Request Details -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Request Info -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="portal-card">
+                    <div class="portal-card-head">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Aanvraag Details</h3>
+                                <h3 class="portal-card-title">Aanvraagdetails</h3>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                     Ingediend op {{ $companyRequest->created_at->format('d-m-Y H:i') }}
                                 </p>
@@ -37,7 +31,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Aanvrager</dt>
@@ -53,7 +47,7 @@
                             </div>
                             <div>
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Kosten</dt>
-                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€{{ number_format($companyRequest->type->price, 2) }}</dd>
+                                <dd class="mt-1 text-sm text-gray-900 dark:text-white">€ {{ number_format($companyRequest->type->price, 2, ',', '.') }}</dd>
                             </div>
                             @if($companyRequest->handled_at)
                                 <div>
@@ -70,11 +64,11 @@
                 </div>
 
                 <!-- Form Data -->
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Formulier Gegevens</h3>
+                <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Formuliergegevens</h3>
                     </div>
-                    <div class="px-4 py-5 sm:p-6">
+                    <div class="portal-card-body">
                         <dl class="grid grid-cols-1 gap-x-4 gap-y-6">
                             @foreach($companyRequest->type->form_fields as $field)
                                 <div>
@@ -112,11 +106,11 @@
             <div class="space-y-6">
                 @if($companyRequest->isPending())
                     <!-- Preview Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">KvK Nummer Preview</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">KvK Nummer Preview</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="text-center">
                                 <span class="text-lg font-mono font-semibold text-gray-900 dark:text-white">
                                     {{ $companyRequest->getGeneratedCoCNumber() }}
@@ -129,13 +123,13 @@
                     </div>
 
                     <!-- Handle Request Form -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Aanvraag Verwerken</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Aanvraag verwerken</h3>
                         </div>
                         <form action="{{ route('portal.companies.manage.handle', $companyRequest) }}" method="POST">
                             @csrf
-                            <div class="px-4 py-5 sm:p-6 space-y-6">
+                            <div class="portal-card-body space-y-6">
                                 <!-- Status Selection -->
                                 <div x-data="{ status: '' }" class="space-y-4">
                                     <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
@@ -240,7 +234,7 @@
                                 <!-- Submit Button -->
                                 <div class="pt-4">
                                     <button type="submit"
-                                            class="w-full inline-flex justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                            class="portal-button w-full">
                                         <x-heroicon-s-check class="h-4 w-4 mr-2"/>
                                         Verwerken
                                     </button>
@@ -250,11 +244,11 @@
                     </div>
                 @else
                     <!-- Decision Info -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Beslissing</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Beslissing</h3>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <dl class="space-y-4">
                                 @if($companyRequest->isApproved())
                                     <div>

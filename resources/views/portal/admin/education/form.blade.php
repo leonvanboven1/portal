@@ -3,14 +3,12 @@
 @php($editing = $course->exists)
 @section('title', $editing ? 'Opleiding bewerken' : 'Opleiding aanmaken')
 @section('header', $editing ? 'Opleiding bewerken' : 'Opleiding aanmaken')
+@section('back')
+    <a href="{{ route('portal.admin.education.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar opleidingen</a>
+@endsection
 
 @section('content')
-    <div class="mx-auto max-w-4xl space-y-6">
-        <a href="{{ route('portal.admin.education.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-            <x-heroicon-s-arrow-left class="h-4 w-4" />
-            Terug naar opleidingen
-        </a>
-
+    <div class="max-w-4xl space-y-6">
         <form action="{{ $editing ? route('portal.admin.education.update', $course) : route('portal.admin.education.store') }}" method="POST" class="space-y-5">
             @csrf
             @if ($editing) @method('PUT') @endif

@@ -1,19 +1,13 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Bedrijfstype Bewerken')
-@section('header', 'Bedrijfstype Bewerken')
+@section('title', 'Bedrijfstype bewerken')
+@section('header', 'Bedrijfstype bewerken')
+@section('back')
+    <a href="{{ route('portal.admin.companies.types.index') }}"><x-heroicon-o-arrow-left class="h-4 w-4"/> Terug naar overzicht</a>
+@endsection
 
 @section('content')
     <div class="space-y-6" x-data="formBuilder">
-        <!-- Back Button -->
-        <div>
-            <a href="{{ route('portal.admin.companies.types.index') }}"
-               class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                <x-heroicon-s-arrow-left class="w-5 h-5 mr-1"/>
-                Terug naar overzicht
-            </a>
-        </div>
-
         @if($errors->any())
             <div class="rounded-md bg-red-50 p-4 dark:bg-red-500/10">
                 <div class="flex">
@@ -44,16 +38,16 @@
                 <!-- Left Column - Main Info -->
                 <div class="lg:col-span-2 space-y-6">
                     <!-- Basic Info Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="portal-card">
+                        <div class="portal-card-head">
                             <div class="flex items-center justify-between">
-                                <h3 class="text-base font-semibold text-gray-900 dark:text-white">Basis Informatie</h3>
+                                <h3 class="portal-card-title">Basisinformatie</h3>
                                 <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">
                                     ID: {{ $companyType->id }}
                                 </span>
                             </div>
                         </div>
-                        <div class="px-4 py-5 sm:p-6 space-y-6">
+                        <div class="portal-card-body space-y-6">
                             <!-- Name -->
                             <div>
                                 <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -105,7 +99,7 @@
                             </div>
 
                             <!-- Status Toggle -->
-                            <div x-data="{ enabled: {{ json_encode(old('is_active', $companyType->is_active)) }} }">
+                            <div x-data="{ enabled: {{ filter_var(old('is_active', $companyType->is_active), FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }} }">
                                 <div class="flex items-center justify-between">
                                     <div class="flex-grow flex flex-col">
                                         <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Status</span>
@@ -143,24 +137,24 @@
                     </div>
 
                     <!-- Form Builder Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="portal-card">
+                        <div class="portal-card-head">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Formulier Velden</h3>
+                                    <h3 class="portal-card-title">Formuliervelden</h3>
                                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                         Beheer de velden die ingevuld moeten worden bij het aanvragen
                                     </p>
                                 </div>
                                 <button type="button" @click="addField"
-                                        class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                        class="portal-button">
                                     <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                                    Veld Toevoegen
+                                    Veld toevoegen
                                 </button>
                             </div>
                         </div>
 
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="space-y-4">
                                 <template x-for="(field, index) in fields" :key="index">
                                     <div class="relative p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
@@ -219,7 +213,7 @@
                                                 <button type="button" @click="addOption(index)"
                                                         class="inline-flex items-center text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300">
                                                     <x-heroicon-s-plus class="h-4 w-4 mr-1"/>
-                                                    Optie Toevoegen
+                                                    Optie toevoegen
                                                 </button>
                                             </div>
 
@@ -262,9 +256,9 @@
                                     </p>
                                     <div class="mt-6">
                                         <button type="button" @click="addField"
-                                                class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                                class="portal-button">
                                             <x-heroicon-s-plus class="h-4 w-4 mr-2"/>
-                                            Veld Toevoegen
+                                            Veld toevoegen
                                         </button>
                                     </div>
                                 </div>
@@ -279,14 +273,14 @@
                 <!-- Right Column -->
                 <div class="space-y-6">
                     <!-- Authorized Roles Card -->
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
-                            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Toegestane Rollen</h3>
+                    <div class="portal-card">
+                        <div class="portal-card-head">
+                            <h3 class="portal-card-title">Toegestane rollen</h3>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                 Selecteer welke rollen deze bedrijven mogen beheren
                             </p>
                         </div>
-                        <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card-body">
                             <div class="space-y-4">
                                 @foreach($roles as $role)
                                     <div class="relative flex items-start">
@@ -317,22 +311,22 @@
                     <!-- Save and Delete Buttons -->
                     <div class="space-y-4">
                         <!-- Save Button -->
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                            <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card">
+                            <div class="portal-card-body">
                                 <button type="submit"
-                                        class="w-full inline-flex justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                                        class="portal-button w-full">
                                     <x-heroicon-s-check class="h-4 w-4 mr-2"/>
-                                    Wijzigingen Opslaan
+                                    Wijzigingen opslaan
                                 </button>
                             </div>
                         </div>
 
                         <!-- Delete Button -->
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
-                            <div class="px-4 py-5 sm:p-6">
+                        <div class="portal-card">
+                            <div class="portal-card-body">
                                 <button type="button"
                                         onclick="if(confirm('Weet je zeker dat je dit bedrijfstype wilt verwijderen?')) { document.getElementById('delete-form').submit(); }"
-                                        class="w-full inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 dark:bg-red-500 dark:hover:bg-red-400">
+                                        class="portal-button portal-button-danger w-full">
                                     <x-heroicon-s-trash class="h-4 w-4 mr-2"/>
                                     Verwijderen
                                 </button>

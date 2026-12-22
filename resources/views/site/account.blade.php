@@ -8,6 +8,7 @@
     <meta name="description" content="Beheer je Vunex-accountgegevens.">
     <title>Mijn gegevens — Vunex</title>
     @include('site.partials.theme')
+    @include('site.partials.fonts')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site-page">

@@ -1,13 +1,14 @@
 @extends('portal.layouts.app')
 
-@section('title', 'Politiedatabase')
-@section('header', 'Politiedatabase')
+@section('title', 'Spelersdatabase')
+@section('header', 'Spelersdatabase')
+@section('lead', "Zoek een speler op en bekijk het dossier.")
 
 @section('content')
     <div class="space-y-6">
         @include('portal.police.partials.tabs', ['active' => 'players'])
         <!-- Search & Filters -->
-        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+        <div class="portal-card">
             <div class="p-6">
                 <div class="space-y-4">
                     <!-- Search input -->
@@ -44,7 +45,7 @@
         </div>
 
         <!-- Users Table -->
-        <div id="players-table" class="bg-white dark:bg-gray-800 shadow-sm rounded-lg">
+        <div id="players-table" class="portal-card">
             @include('portal.police.players.partials.table')
         </div>
     </div>

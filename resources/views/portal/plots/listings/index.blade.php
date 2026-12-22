@@ -2,6 +2,7 @@
 
 @section('title', 'Makelaar')
 @section('header', 'Makelaar')
+@section('lead', "Plots die te koop of te huur staan. Zoek een plek die bij jouw verhaal past.")
 
 @php
     $tabs = [
@@ -11,24 +12,16 @@
     ];
 @endphp
 
+@section('actions')
+    <dl class="portal-hero-facts">
+        <div><dt>Beschikbaar</dt><dd>{{ $listingCount + $rentalOfferCount }}</dd></div>
+        <div><dt>Te koop</dt><dd>{{ $listingCount }}</dd></div>
+        <div><dt>Te huur</dt><dd>{{ $rentalOfferCount }}</dd></div>
+    </dl>
+@endsection
+
 @section('content')
     <div class="space-y-6">
-        <section class="omt-market-hero">
-            <div class="omt-market-copy">
-                <span class="omt-market-icon"><x-heroicon-o-home-modern class="h-6 w-6"/></span>
-                <div>
-                    <p class="omt-eyebrow">WONEN IN VUNEX</p>
-                    <h2>Vind jouw plek in de stad.</h2>
-                    <p>Ontdek plots die te koop of te huur staan en kies een plek die bij jouw verhaal past.</p>
-                </div>
-            </div>
-            <div class="omt-market-counts" aria-label="Aanbod">
-                <div><strong>{{ $listingCount + $rentalOfferCount }}</strong><span>Beschikbaar</span></div>
-                <div><strong>{{ $listingCount }}</strong><span>Te koop</span></div>
-                <div><strong>{{ $rentalOfferCount }}</strong><span>Te huur</span></div>
-            </div>
-        </section>
-
         <div class="relative flex flex-wrap items-center justify-center gap-3 border-b border-gray-200 dark:border-gray-700">
             <nav class="omt-market-tabs -mb-px flex w-full justify-center gap-6" aria-label="Kopen of huren">
                 @foreach($tabs as $key => $item)
@@ -54,7 +47,7 @@
             </a>
         </div>
 
-        <form method="GET" action="{{ route('portal.plots.listings.index') }}" class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:flex-row">
+        <form method="GET" action="{{ route('portal.plots.listings.index') }}" class="portal-card flex flex-col gap-3 border border-gray-200 p-4 dark:border-gray-700 sm:flex-row">
             <input type="hidden" name="soort" value="{{ $tab }}">
             <label for="plot-search" class="sr-only">Zoek op plotnaam</label>
             <div class="relative min-w-0 flex-1">
@@ -63,7 +56,7 @@
                        placeholder="Zoek een plot op naam..."
                        class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-indigo-600 dark:bg-gray-700 dark:text-white dark:ring-gray-600 dark:focus:ring-indigo-500">
             </div>
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 dark:bg-emerald-700 dark:focus:ring-offset-gray-800">
+            <button type="submit" class="portal-button">
                 Zoeken
             </button>
             @if($search !== '')
@@ -115,7 +108,7 @@
                                 </span>
                                 @if($entry->listing_type === 'koop')
                                     @if($listing->instant_buy)
-                                        <a href="{{ route('portal.plots.listings.buy.show', $listing) }}" class="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                                        <a href="{{ route('portal.plots.listings.buy.show', $listing) }}" class="portal-button">
                                             <x-heroicon-s-shopping-cart class="h-4 w-4"/> Kopen
                                         </a>
                                     @else
@@ -124,7 +117,7 @@
                                 @elseif($listing->landlord_id === auth()->id() && !$listing->is_server_listing)
                                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Jouw plot</span>
                                 @else
-                                    <a href="{{ route('portal.plots.rentals.rent.show', $listing) }}" class="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                                    <a href="{{ route('portal.plots.rentals.rent.show', $listing) }}" class="portal-button">
                                         <x-heroicon-s-key class="h-4 w-4"/> Huren
                                     </a>
                                 @endif
@@ -144,7 +137,7 @@
         <!-- Listings Grid -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse($listings as $listing)
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden">
+                <div class="portal-card overflow-hidden">
                     @if($listing->image_path)
                         <img src="{{ Storage::url($listing->image_path) }}"
                              alt="Afbeelding van {{ $listing->plot_name }}"
@@ -198,12 +191,12 @@
                         <div class="mt-6 flex justify-end">
                             @if($listing->instant_buy)
                                 <a href="{{ route('portal.plots.listings.buy.show', $listing) }}"
-                                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                                   class="portal-button">
                                     <x-heroicon-s-shopping-cart class="w-4 h-4 mr-2"/>
                                     Plot kopen voor {{ $listing->formatted_price }}
                                 </a>
                             @else
-                                <span class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                                <span class="portal-button portal-button-secondary">
                                     <x-heroicon-s-chat-bubble-left-right class="w-4 h-4 mr-2"/>
                                     Contact verkoper
                                 </span>
@@ -213,7 +206,7 @@
                 </div>
             @empty
                 <div class="col-span-full">
-                    <div class="text-center bg-white dark:bg-gray-800 rounded-lg shadow-sm px-6 py-8">
+                    <div class="portal-card text-center px-6 py-8">
                         <x-heroicon-o-home class="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500"/>
                         <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Geen plots te koop</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -228,7 +221,7 @@
         <!-- Rental Offers Grid -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse($rentalOffers as $offer)
-                <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg overflow-hidden">
+                <div class="portal-card overflow-hidden">
                     @if($offer->image_path)
                         <img src="{{ Storage::url($offer->image_path) }}"
                              alt="Afbeelding van {{ $offer->plot_name }}"
@@ -267,7 +260,7 @@
                                 <span class="text-sm text-gray-500 dark:text-gray-400">Jouw plot</span>
                             @else
                                 <a href="{{ route('portal.plots.rentals.rent.show', $offer) }}"
-                                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
+                                   class="portal-button">
                                     <x-heroicon-s-key class="w-4 h-4 mr-2"/>
                                     Huren
                                 </a>
@@ -277,7 +270,7 @@
                 </div>
             @empty
                 <div class="col-span-full">
-                    <div class="text-center bg-white dark:bg-gray-800 rounded-lg shadow-sm px-6 py-8">
+                    <div class="portal-card text-center px-6 py-8">
                         <x-heroicon-o-key class="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500"/>
                         <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Geen plots te huur</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Er staan momenteel geen plots te huur.</p>
