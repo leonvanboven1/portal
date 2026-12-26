@@ -73,8 +73,8 @@ class PlayerDatabaseController extends Controller
             return back()->with('error', ['title' => 'Geen VOG afgegeven', 'message' => 'Een Minecraft-account ontbreekt.']);
         }
 
-        $recordCount = count($vogs->recentRecords($user->criminal_records));
-        $result = $vogs->issue($user->minecraft_plain_uuid, $officer->minecraft_plain_uuid, $recordCount);
+        $outcome = $vogs->outcome($user->criminal_records);
+        $result = $vogs->issue($user->minecraft_plain_uuid, $officer->minecraft_plain_uuid, $outcome);
 
         if (isset($result['error'])) {
             return back()->with('error', ['title' => 'Geen VOG afgegeven', 'message' => $result['error']]);

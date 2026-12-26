@@ -215,8 +215,8 @@ function askVog(string $uuid, string $key = 'ist_single')
 }
 
 it('tells the plugin the outcome for a VOG requested in-game', function () {
-    askVog(DemoWorld::PLAYERS['Daan'])->assertOk()->assertExactJson(['success' => true, 'positive' => false, 'record_count' => 2]);
-    askVog(DemoWorld::PLAYERS['Lotte'])->assertOk()->assertExactJson(['success' => true, 'positive' => true, 'record_count' => 0]);
+    askVog(DemoWorld::PLAYERS['Daan'])->assertOk()->assertExactJson(['success' => true, 'positive' => false, 'record_count' => 2, 'points' => 6]);
+    askVog(DemoWorld::PLAYERS['Lotte'])->assertOk()->assertExactJson(['success' => true, 'positive' => true, 'record_count' => 0, 'points' => 0]);
 
     // Violations older than a month no longer count, and a website account is not needed.
     $this->daan->delete();
@@ -242,3 +242,26 @@ it('decides in-game VOGs only for the plugin', function () {
     askVog(DemoWorld::PLAYERS['Daan'], 'ist_wrong')->assertUnauthorized();
     askVog('geen-uuid')->assertUnprocessable();
 });
+
+it('weighs police notes by their kind', function (array $reasons, bool $positive, int $count) {
+    $this->plugin->criminalRecords = array_map(fn ($reason) => [
+        'reason' => $reason, 'officer' => DemoWorld::PLAYERS['Agent_Sanne'], 'date' => now()->subDay()->getTimestampMs(),
+    ], $reasons);
+
+    askVog(DemoWorld::PLAYERS['Daan'])->assertOk()->assertJson(['positive' => $positive, 'record_count' => $count]);
+
+    // The website's own button and preview agree with the outcome in-game.
+    $this->actingAs($this->agent)->get(VOG_BASE.'/portal/police/vogs?player='.$this->daan->id)
+        ->assertOk()->assertSee('Verwachte uitslag: '.($positive ? 'positief' : 'negatief'));
+    $this->post(VOG_BASE.'/portal/police/players/'.$this->daan->id.'/vog')->assertSessionHas('success');
+    expect($this->plugin->posts[0][1])->toMatchArray(['positive' => $positive, 'record_count' => $count]);
+})->with([
+    'getuigen' => [['[Getuige] Zag een overval', '[Getuige] a', '[Getuige] b', '[Getuige] c'], true, 0],
+    'een waarschuwing' => [['[Waarschuwing] Te hard gereden'], true, 1],
+    'twee waarschuwingen' => [['[Waarschuwing] a', '[Waarschuwing] b'], true, 2],
+    'drie waarschuwingen' => [['[Waarschuwing] a', '[Waarschuwing] b', '[Waarschuwing] c'], false, 3],
+    'verdachte' => [['[Verdachte] Inbraak'], true, 1],
+    'verdachte met waarschuwing' => [['[Verdachte] Inbraak', '[Waarschuwing] a'], false, 2],
+    'medeplichtig' => [['[Medeplichtig] Overval'], false, 1],
+    'gewone strafbladregel' => [['Door rood gereden'], false, 1],
+]);

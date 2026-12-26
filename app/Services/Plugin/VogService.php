@@ -20,7 +20,45 @@ class VogService
         'vog_manual' => 'Op deze server vullen agenten VOG\'s in-game met de hand in, met /boek krijg vog.',
     ];
 
+    /** From this many points in the last month a VOG is negative. */
+    public const NEGATIVE_FROM = 3;
+
+    /**
+     * How heavily a police note counts, by the kind the plugin puts in front of it
+     * ("[Waarschuwing] ..."). Anything else on the criminal record is negative by itself.
+     */
+    private const NOTE_POINTS = [
+        'getuige' => 0,
+        'waarschuwing' => 1,
+        'verdachte' => 2,
+        'medeplichtig' => 3,
+    ];
+
     public function __construct(protected PluginApiService $apiService) {}
+
+    public function points(array $record): int
+    {
+        preg_match('/^\[(\w+)\]/', (string) ($record['reason'] ?? ''), $match);
+
+        return self::NOTE_POINTS[strtolower($match[1] ?? '')] ?? self::NEGATIVE_FROM;
+    }
+
+    /**
+     * The outcome of a VOG for these records. Only recent records that weigh something are counted.
+     *
+     * @param list<array<string, mixed>> $records
+     * @return array{positive: bool, record_count: int, points: int}
+     */
+    public function outcome(array $records): array
+    {
+        $points = array_filter(array_map($this->points(...), $this->recentRecords($records)));
+
+        return [
+            'positive' => array_sum($points) < self::NEGATIVE_FROM,
+            'record_count' => count($points),
+            'points' => array_sum($points),
+        ];
+    }
 
     /**
      * The player's VOGs, newest first, and whether the plugin is configured to issue one;
@@ -46,7 +84,7 @@ class VogService
      * The outcome of a VOG requested now. Null when the plugin did not return the records:
      * an unknown record must never become a positive VOG.
      *
-     * @return array{positive: bool, record_count: int}|null
+     * @return array{positive: bool, record_count: int, points: int}|null
      */
     public function decide(string $uuid): ?array
     {
@@ -56,9 +94,7 @@ class VogService
             return null;
         }
 
-        $recordCount = count($this->recentRecords(array_values($data['criminalrecords'])));
-
-        return ['positive' => $recordCount === 0, 'record_count' => $recordCount];
+        return $this->outcome(array_values($data['criminalrecords']));
     }
 
     /** @param list<array<string, mixed>> $records
@@ -92,22 +128,19 @@ class VogService
     /**
      * Asks the plugin to issue the VOG with the outcome already decided by the portal.
      *
+     * @param array{positive: bool, record_count: int} $outcome
      * @return array{vog: array}|array{error: string}
      */
-    public function issue(string $playerUuid, string $officerUuid, int $recordCount): array
+    public function issue(string $playerUuid, string $officerUuid, array $outcome): array
     {
-        $positive = $recordCount === 0;
+        $decided = ['positive' => $outcome['positive'], 'record_count' => $outcome['record_count']];
         $data = $this->apiService->postOrError("/api/player/{$playerUuid}/vogs", [
             'officer' => $officerUuid,
-            'positive' => $positive,
-            'record_count' => $recordCount,
+            ...$decided,
         ]);
 
         if (($data['success'] ?? false) && isset($data['vog'])) {
-            return ['vog' => $this->present(array_merge($data['vog'], [
-                'positive' => $positive,
-                'record_count' => $recordCount,
-            ]))];
+            return ['vog' => $this->present(array_merge($data['vog'], $decided))];
         }
 
         return ['error' => self::ERRORS[$data['code'] ?? null] ?? 'De plugin gaf geen VOG af. Is hij bereikbaar en bijgewerkt?'];

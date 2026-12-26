@@ -16,7 +16,7 @@
                 <div>
                     <h2 class="portal-card-title">Vraag een verklaring aan</h2>
                     <p class="mt-1 text-sm leading-6 text-gray-500 dark:text-gray-400">
-                        Zoek een Minecraft-speler. Overtredingen uit de afgelopen maand tellen mee: zonder recente overtredingen is de VOG positief.
+                        Zoek een Minecraft-speler. Notities uit de afgelopen maand tellen mee: getuige 0 punten, waarschuwing 1, verdachte 2, medeplichtig en andere strafbladregels 3. Vanaf {{ \App\Services\Plugin\VogService::NEGATIVE_FROM }} punten is de VOG negatief.
                     </p>
                 </div>
             </div>
@@ -43,15 +43,15 @@
                              alt="" class="h-12 w-12 rounded-lg bg-gray-100 dark:bg-gray-700">
                         <div class="min-w-0">
                             <h2 class="truncate text-base font-semibold text-gray-900 dark:text-white">{{ $selectedPlayer->minecraft_username }}</h2>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ count($recentRecords) }} recente {{ count($recentRecords) === 1 ? 'overtreding' : 'overtredingen' }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ count($recentRecords) }} recente {{ count($recentRecords) === 1 ? 'melding' : 'meldingen' }} · {{ $outcome['points'] }} {{ $outcome['points'] === 1 ? 'punt' : 'punten' }}</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <span @class([
                             'rounded-full px-3 py-1 text-xs font-semibold',
-                            'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' => count($recentRecords) === 0,
-                            'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400' => count($recentRecords) > 0,
-                        ])>Verwachte uitslag: {{ count($recentRecords) === 0 ? 'positief' : 'negatief' }}</span>
+                            'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' => $outcome['positive'],
+                            'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400' => ! $outcome['positive'],
+                        ])>Verwachte uitslag: {{ $outcome['positive'] ? 'positief' : 'negatief' }}</span>
                         @if($playerVogs === null)
                             <span class="text-xs text-gray-500 dark:text-gray-400">De plugin kan op dit moment geen VOG afgeven.</span>
                         @elseif($playerVogs['automatic'])
@@ -74,13 +74,13 @@
                             <div class="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
                                 <span class="text-sm text-gray-700 dark:text-gray-200">{{ $record['reason'] }}</span>
                                 <time class="shrink-0 text-xs text-gray-500 dark:text-gray-400" datetime="{{ $vogs->recordDate($record)->toIso8601String() }}">
-                                    {{ $vogs->recordDate($record)->format('d-m-Y H:i') }}
+                                    {{ $vogs->points($record) }} {{ $vogs->points($record) === 1 ? 'punt' : 'punten' }} · {{ $vogs->recordDate($record)->format('d-m-Y H:i') }}
                                 </time>
                             </div>
                         @endforeach
                     </div>
                 @else
-                    <p class="px-5 py-4 text-sm text-gray-500 dark:text-gray-400">Geen overtredingen in de afgelopen maand; de VOG wordt positief.</p>
+                    <p class="px-5 py-4 text-sm text-gray-500 dark:text-gray-400">Geen meldingen in de afgelopen maand; de VOG wordt positief.</p>
                 @endif
 
                 @if($playerVogs && count($playerVogs['vogs']))

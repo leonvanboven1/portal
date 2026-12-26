@@ -31,13 +31,16 @@ class VogController extends Controller
 
         $selectedPlayer = null;
         $recentRecords = [];
+        $outcome = null;
         $playerVogs = null;
 
         if (isset($validated['player'])) {
             $selectedPlayer = User::query()
                 ->whereNotNull('minecraft_plain_uuid')
                 ->findOrFail($validated['player']);
-            $recentRecords = $vogs->recentRecords($selectedPlayer->criminal_records);
+            $records = $selectedPlayer->criminal_records;
+            $recentRecords = $vogs->recentRecords($records);
+            $outcome = $vogs->outcome($records);
             $playerVogs = $vogs->forPlayer($selectedPlayer->minecraft_plain_uuid);
         }
 
@@ -46,6 +49,7 @@ class VogController extends Controller
             'search',
             'selectedPlayer',
             'recentRecords',
+            'outcome',
             'playerVogs',
             'vogs',
         ));

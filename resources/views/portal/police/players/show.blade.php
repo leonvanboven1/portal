@@ -227,7 +227,7 @@
                     <div class="portal-card-head">
                         <h3 class="portal-card-title">VOG</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                            De uitslag is gebaseerd op overtredingen van de afgelopen maand. Je ontvangt het VOG-boek in-game.
+                            De uitslag is gebaseerd op het strafblad van de afgelopen maand. Eén waarschuwing geeft nog geen negatieve VOG. Je ontvangt het VOG-boek in-game.
                         </p>
                     </div>
                     <div class="portal-card-body space-y-4">
