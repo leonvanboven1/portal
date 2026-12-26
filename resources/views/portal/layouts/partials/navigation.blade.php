@@ -1,4 +1,4 @@
-{{-- The portal menu: a column on the left, and a drawer on small screens. Closed groups stay closed. --}}
+{{-- The portal menu: a column on the left, and a drawer on small screens. Every group starts open; one that is closed stays so until the visit ends. --}}
 <div class="portal-sidebar-backdrop" x-show="menuOpen" x-cloak x-transition.opacity @click="menuOpen = false"></div>
 <aside id="portal-menu" class="portal-sidebar" :class="{ 'is-open': menuOpen }">
     <div class="portal-sidebar-top">
@@ -17,10 +17,10 @@
                 <div class="portal-nav-group" x-data="{
                         key: @js('menu:'.$group['label']),
                         open: true,
-                        init() { this.open = @js($group['active']) || localStorage[this.key] !== 'closed' },
+                        init() { this.open = @js($group['active']) || sessionStorage[this.key] !== 'closed' },
                         toggle() {
                             this.open = !this.open;
-                            localStorage[this.key] = this.open ? 'open' : 'closed';
+                            sessionStorage[this.key] = this.open ? 'open' : 'closed';
                         },
                     }">
                     <button type="button" class="portal-nav-heading" @click="toggle" :aria-expanded="open">

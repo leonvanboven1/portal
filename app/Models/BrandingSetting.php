@@ -7,16 +7,15 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * The portal's look as set by an admin: the accent colour and the logo.
- * Empty values fall back to the OpenMinetopia defaults.
+ * The look of the website and the portal as set by an admin: Vunex or neutral,
+ * own colours and the logo. Empty values fall back to the Vunex look.
  */
 class BrandingSetting extends Model
 {
-    public const DEFAULT_ACCENT = '#bd654b';
-    public const DEFAULT_SIDEBAR = '#19382e';
+    public const DEFAULT_ACCENT = '#b4562b';
+    public const DEFAULT_SIDEBAR = '#21253c';
 
-    // The default before the portal turned green; saving the form stored it in many portals.
-    private const FORMER_DEFAULT_SIDEBAR = '#25292f';
+    public const THEMES = ['vunex', 'neutral'];
 
     // How far each shade is mixed towards white (positive) or black (negative); 600 is the chosen colour.
     private const SHADES = [
@@ -25,6 +24,7 @@ class BrandingSetting extends Model
     ];
 
     protected $fillable = [
+        'theme',
         'accent_color',
         'sidebar_color',
         'logo_path',
@@ -56,12 +56,17 @@ class BrandingSetting extends Model
         return 'branding_settings:'.(tenant()?->getTenantKey() ?? 'central');
     }
 
+    public function isNeutral(): bool
+    {
+        return $this->theme === 'neutral';
+    }
+
     /** The chosen colour of the dark surfaces, or null for the default. */
     public function surfaceColor(): ?string
     {
         $color = strtolower((string) $this->sidebar_color);
 
-        return in_array($color, ['', self::DEFAULT_SIDEBAR, self::FORMER_DEFAULT_SIDEBAR], true) ? null : $color;
+        return in_array($color, ['', self::DEFAULT_SIDEBAR], true) ? null : $color;
     }
 
     public function hasCustomAccent(): bool
@@ -73,12 +78,12 @@ class BrandingSetting extends Model
     {
         return $this->logo_path
             ? route('branding.logo', ['v' => $this->updated_at?->timestamp])
-            : asset('images/brand/logo.svg');
+            : asset('images/brand/vunex.png');
     }
 
     public function isLogoPixelated(): bool
     {
-        return $this->logo_path ? $this->logo_pixelated : true;
+        return $this->logo_path && $this->logo_pixelated;
     }
 
     /**

@@ -95,6 +95,9 @@
                             <input id="site_accent_color" name="site_accent_color" type="color" required value="{{ old('site_accent_color', $siteContent->site_accent_color) }}" class="mt-1.5 h-11 w-full rounded-md border border-gray-300 bg-white p-1 dark:border-gray-600 dark:bg-gray-700">
                             @error('site_accent_color')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                         </div>
+                        @if (\App\Models\BrandingSetting::current()->isNeutral())
+                            <p class="portal-note sm:col-span-2">Het neutrale thema staat aan. Deze kleuren zie je pas weer als je bij Uiterlijk &amp; logo het Vunex-thema kiest.</p>
+                        @endif
                     </div>
                     <div class="grid gap-4 border-t border-gray-200 pt-5 dark:border-gray-700 sm:grid-cols-2">
                         @foreach([

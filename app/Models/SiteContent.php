@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class SiteContent extends Model
 {
+    public const DEFAULT_PRIMARY = '#7b4526';
+    public const DEFAULT_ACCENT = '#fdc91f';
+
     protected $fillable = [
         'hero_title',
         'hero_text',
@@ -36,39 +39,30 @@ class SiteContent extends Model
             'about_text' => 'Een levendige roleplaystad waar jouw keuzes het verschil maken. Ontmoet anderen, ontdek wat bij je past en bouw mee aan het verhaal van onze stad.',
             'rules_title' => 'Samen houden we de stad leuk.',
             'rules_text' => "Behandel elkaar met respect.\nHoud roleplay eerlijk en speel mee met het verhaal.\nLuister naar de aanwijzingen van het team.",
-            'site_primary_color' => '#315847',
-            'site_accent_color' => '#d69a72',
+            'site_primary_color' => self::DEFAULT_PRIMARY,
+            'site_accent_color' => self::DEFAULT_ACCENT,
             'discord_url' => 'https://discord.vunex.nl',
         ]);
     }
 
-    public function primarySiteColor(): string
+    /** The main colour an admin picked, or null for the one of the Vunex look. */
+    public function customPrimaryColor(): ?string
     {
-        return is_string($this->site_primary_color)
-            && preg_match('/^#[0-9a-fA-F]{6}$/', $this->site_primary_color)
-                ? $this->site_primary_color
-                : '#315847';
+        return $this->customColor($this->site_primary_color, self::DEFAULT_PRIMARY);
     }
 
-    public function accentSiteColor(): string
+    /** The accent colour an admin picked, or null for the one of the Vunex look. */
+    public function customAccentColor(): ?string
     {
-        return is_string($this->site_accent_color)
-            && preg_match('/^#[0-9a-fA-F]{6}$/', $this->site_accent_color)
-                ? $this->site_accent_color
-                : '#d69a72';
+        return $this->customColor($this->site_accent_color, self::DEFAULT_ACCENT);
     }
 
-    public function primarySiteTextColor(): string
+    private function customColor(?string $color, string $default): ?string
     {
-        return $this->contrastingTextColor($this->primarySiteColor());
+        return preg_match('/^#[0-9a-fA-F]{6}$/', (string) $color) && strcasecmp($color, $default) !== 0 ? $color : null;
     }
 
-    public function accentSiteTextColor(): string
-    {
-        return $this->contrastingTextColor($this->accentSiteColor());
-    }
-
-    private function contrastingTextColor(string $color): string
+    public function contrastingTextColor(string $color): string
     {
         $channels = array_map(
             fn (string $channel) => hexdec($channel) / 255,

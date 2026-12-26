@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title') — {{ $brand ?? config('app.name', 'OpenMinetopia') }}</title>
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/icon.png') }}">
     @include('site.partials.fonts')
     @vite(['resources/css/app.css'])
     <script>
@@ -19,7 +19,7 @@
     <div class="flex min-h-full flex-col justify-center px-4 py-12">
         <div class="mx-auto w-full max-w-md animate-omt-rise">
             <span class="omt-hop flex items-center gap-3 text-base font-bold tracking-tight">
-                <img src="{{ asset('images/brand/logo.svg') }}" alt="" class="omt-pixel h-7 w-7 animate-omt-land">
+                <img src="{{ asset('images/brand/vunex.png') }}" alt="" class="h-12 w-12 animate-omt-land object-contain">
                 {{ $brand ?? config('app.name', 'OpenMinetopia') }}
             </span>
 

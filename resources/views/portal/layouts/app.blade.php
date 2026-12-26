@@ -1,26 +1,16 @@
 @php($navigation = \App\Support\PortalNavigation::for(auth()->user()))
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" @class(['theme-neutral' => \App\Models\BrandingSetting::current()->isNeutral()])>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Overzicht') — {{ config('app.name', 'Minetopia Panel') }}</title>
 
-    @unless (\App\Models\BrandingSetting::current()->logo_path)
-        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-    @endunless
-    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#f5f4ef">
-
     @include('site.partials.fonts')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('site.partials.theme', ['content' => null])
-    @include('portal.layouts.partials.branding')
 </head>
 <body class="omt-app site-portal" x-data="{ menuOpen: false }" @keydown.escape.window="menuOpen = false">
     @if (auth()->user()->can('manage-live-chat'))

@@ -2,12 +2,13 @@
 
 @section('title', 'Uiterlijk & logo')
 @section('header', 'Uiterlijk & logo')
-@section('lead', "Geef het portaal de kleur en het logo van je eigen server. Wijzigingen zijn direct zichtbaar voor iedereen.")
+@section('lead', 'Kies het thema, de kleuren en het logo van de website en het portaal. Wijzigingen zijn direct zichtbaar voor iedereen.')
 
 @section('content')
     <div class="space-y-6">
         <form action="{{ route('portal.admin.branding.update') }}" method="POST" enctype="multipart/form-data"
               x-data="{
+                  theme: @js(old('theme', $branding->theme ?? 'vunex')),
                   color: @js(old('accent_color', $branding->accent_color ?? \App\Models\BrandingSetting::DEFAULT_ACCENT)),
                   sidebarColor: @js(old('sidebar_color', $branding->surfaceColor() ?? \App\Models\BrandingSetting::DEFAULT_SIDEBAR)),
                   logoPreview: @js($branding->logo_path ? $branding->logoUrl() : null),
@@ -23,8 +24,35 @@
             @method('PUT')
 
             <div class="space-y-6 lg:col-span-2">
-                <!-- Accent colour -->
+                <!-- Look -->
                 <div class="portal-card">
+                    <div class="portal-card-head">
+                        <h3 class="portal-card-title">Thema</h3>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Geldt voor de website en het portaal. Bezoekers kiezen zelf tussen licht en donker.</p>
+                    </div>
+                    <div class="portal-card-body">
+                        <div class="portal-looks" role="radiogroup" aria-label="Thema">
+                            @foreach ([
+                                'vunex' => ['Vunex', 'De kleuren van het logo: donkerblauw, houtbruin en geel.', ['#21253c', '#7b4526', '#fdc91f', '#f8f5ee']],
+                                'neutral' => ['Neutraal', 'Rustige grijstinten. Eigen kleuren worden niet gebruikt.', ['#27272b', '#68686f', '#d6d6db', '#f5f5f6']],
+                            ] as $value => [$name, $description, $colors])
+                                <label class="portal-look">
+                                    <span class="portal-look-colors" aria-hidden="true">
+                                        @foreach ($colors as $color)<i style="background: {{ $color }}"></i>@endforeach
+                                    </span>
+                                    <span class="portal-look-name"><input type="radio" name="theme" value="{{ $value }}" x-model="theme"> {{ $name }}</span>
+                                    <span class="portal-note block">{{ $description }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('theme')
+                            <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Accent colour -->
+                <div class="portal-card" x-show="theme !== 'neutral'">
                     <div class="portal-card-head">
                         <h3 class="portal-card-title">Accentkleur</h3>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De kleur van knoppen, links en markeringen. Lichtere en donkerdere tinten worden automatisch berekend.</p>
@@ -58,10 +86,10 @@
                 </div>
 
                 <!-- Colour of the dark surfaces -->
-                <div class="portal-card">
+                <div class="portal-card" x-show="theme !== 'neutral'">
                     <div class="portal-card-head">
                         <h3 class="portal-card-title">Kleur van donkere vlakken</h3>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de saldokaart op het overzicht en van je hoofdrekening. De tekst erop is licht, dus kies een donkere kleur.</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">De achtergrond van de saldokaart, je hoofdrekening en de donkere delen van de website. De tekst erop is licht, dus kies een donkere kleur.</p>
                     </div>
                     <div class="portal-card-body">
                         <label for="sidebar_color" class="block text-sm font-semibold text-gray-900 dark:text-white">Vlakkleur</label>
@@ -96,7 +124,7 @@
                         <div class="flex items-center gap-4">
                             <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gray-50 ring-1 ring-inset ring-gray-200 dark:bg-gray-900 dark:ring-gray-700">
                                 <img x-show="logoPreview && !removeLogo" :src="logoPreview" alt="Huidig logo" class="h-12 w-12 object-contain">
-                                <img x-show="!logoPreview || removeLogo" src="{{ asset('images/brand/logo.svg') }}" alt="Standaard logo" class="omt-pixel h-10 w-10">
+                                <img x-show="!logoPreview || removeLogo" src="{{ asset('images/brand/vunex.png') }}" alt="Standaard logo" class="h-12 w-12 object-contain">
                             </div>
                             <div class="min-w-0">
                                 <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/webp,image/gif" @change="pickLogo"
@@ -135,7 +163,7 @@
                             <x-heroicon-s-check class="mr-2 h-4 w-4" />
                             Opslaan
                         </button>
-                        @if ($branding->exists && ($branding->accent_color || $branding->sidebar_color || $branding->logo_path))
+                        @if ($branding->exists && ($branding->isNeutral() || $branding->accent_color || $branding->sidebar_color || $branding->logo_path))
                             <button type="submit" form="branding-reset"
                                     class="portal-button portal-button-secondary w-full">
                                 <x-heroicon-s-arrow-uturn-left class="mr-2 h-4 w-4" />
@@ -148,7 +176,7 @@
         </form>
 
         <form id="branding-reset" action="{{ route('portal.admin.branding.reset') }}" method="POST"
-              onsubmit="return confirm('Kleuren en logo terugzetten naar de standaard?')">
+              onsubmit="return confirm('Thema, kleuren en logo terugzetten naar de standaard?')">
             @csrf
             @method('DELETE')
         </form>
