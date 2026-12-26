@@ -208,3 +208,37 @@ it('leaves VOGs to the agent in-game when the server fills them in by hand', fun
     $this->post(VOG_BASE.'/portal/police/players/'.$this->lotte->id.'/vog')
         ->assertSessionHas('error', fn ($error) => str_contains($error['message'], 'met de hand'));
 });
+
+function askVog(string $uuid, string $key = 'ist_single')
+{
+    return test()->postJson(VOG_BASE.'/api/minecraft/vog', ['minecraft_uuid' => $uuid], ['X-API-Key' => $key]);
+}
+
+it('tells the plugin the outcome for a VOG requested in-game', function () {
+    askVog(DemoWorld::PLAYERS['Daan'])->assertOk()->assertExactJson(['success' => true, 'positive' => false, 'record_count' => 2]);
+    askVog(DemoWorld::PLAYERS['Lotte'])->assertOk()->assertExactJson(['success' => true, 'positive' => true, 'record_count' => 0]);
+
+    // Violations older than a month no longer count, and a website account is not needed.
+    $this->daan->delete();
+    $this->plugin->criminalRecords = [
+        ['reason' => 'Oud', 'officer' => DemoWorld::PLAYERS['Agent_Sanne'], 'date' => now()->subDays(40)->getTimestampMs()],
+    ];
+    askVog(DemoWorld::PLAYERS['Daan'])->assertOk()->assertJson(['positive' => true]);
+});
+
+it('gives no in-game outcome when the records are unknown', function () {
+    $this->app->instance(PluginApiService::class, new class extends FakePluginApiService
+    {
+        public function get(string $endpoint, array $query = []): mixed
+        {
+            return null;
+        }
+    });
+
+    askVog(DemoWorld::PLAYERS['Daan'])->assertStatus(503)->assertJsonMissingPath('positive');
+});
+
+it('decides in-game VOGs only for the plugin', function () {
+    askVog(DemoWorld::PLAYERS['Daan'], 'ist_wrong')->assertUnauthorized();
+    askVog('geen-uuid')->assertUnprocessable();
+});

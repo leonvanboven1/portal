@@ -42,6 +42,25 @@ class VogService
         ];
     }
 
+    /**
+     * The outcome of a VOG requested now. Null when the plugin did not return the records:
+     * an unknown record must never become a positive VOG.
+     *
+     * @return array{positive: bool, record_count: int}|null
+     */
+    public function decide(string $uuid): ?array
+    {
+        $data = $this->apiService->get("/api/player/{$uuid}/criminalrecords");
+
+        if (! is_array($data) || ! is_array($data['criminalrecords'] ?? null)) {
+            return null;
+        }
+
+        $recordCount = count($this->recentRecords(array_values($data['criminalrecords'])));
+
+        return ['positive' => $recordCount === 0, 'record_count' => $recordCount];
+    }
+
     /** @param list<array<string, mixed>> $records
      *  @return list<array<string, mixed>>
      */

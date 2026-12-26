@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\MinecraftApiController;
 use App\Http\Controllers\Api\MinecraftVerificationController;
+use App\Http\Controllers\Api\MinecraftVogController;
 use Illuminate\Support\Facades\Route;
 
 // Public endpoints (no API key required)
@@ -13,4 +14,7 @@ Route::get('/minecraft/player/{username}', [MinecraftApiController::class, 'getP
 Route::middleware(['throttle:minecraft-verify', 'api.key'])->group(function () {
     Route::post('/minecraft/verify', [MinecraftVerificationController::class, 'verify'])
         ->name('api.minecraft.verify');
+
+    Route::post('/minecraft/vog', MinecraftVogController::class)
+        ->name('api.minecraft.vog');
 });
